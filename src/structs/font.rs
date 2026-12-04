@@ -390,47 +390,47 @@ impl Font {
         loop {
             match reader.read_event_into(&mut buf) {
                 Ok(Event::Empty(ref e)) => match e.name().into_inner() {
-                    b"name" => {
+                    "name" => {
                         self.font_name.set_attributes(reader, e);
                     }
-                    b"rFont" => {
+                    "rFont" => {
                         self.font_name.set_attributes(reader, e);
                     }
-                    b"sz" => {
+                    "sz" => {
                         self.font_size.set_attributes(reader, e);
                     }
-                    b"family" => {
+                    "family" => {
                         self.font_family_numbering.set_attributes(reader, e);
                     }
-                    b"b" => {
+                    "b" => {
                         self.font_bold.set_attributes(reader, e);
                     }
-                    b"i" => {
+                    "i" => {
                         self.font_italic.set_attributes(reader, e);
                     }
-                    b"u" => {
+                    "u" => {
                         self.font_underline.set_attributes(reader, e);
                     }
-                    b"strike" => {
+                    "strike" => {
                         self.font_strike.set_attributes(reader, e);
                     }
-                    b"color" => {
+                    "color" => {
                         self.color.set_attributes(reader, e, true);
                     }
-                    b"charset" => {
+                    "charset" => {
                         self.font_char_set.set_attributes(reader, e);
                     }
-                    b"scheme" => {
+                    "scheme" => {
                         self.font_scheme.set_attributes(reader, e);
                     }
-                    b"vertAlign" => {
+                    "vertAlign" => {
                         self.vertical_text_alignment.set_attributes(reader, e);
                     }
                     _ => (),
                 },
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"font" => return,
-                    b"rPr" => return,
+                    "font" => return,
+                    "rPr" => return,
                     _ => (),
                 },
                 Ok(Event::Eof) => panic!("Error: Could not find {} end element", "font, rPr"),

@@ -128,20 +128,20 @@ impl ChartSpace {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().into_inner() {
-                b"mc:AlternateContent" => {
+                "mc:AlternateContent" => {
                     let mut obj = Style::default();
                     obj.set_attributes(reader, e, true);
                     self.set_style(obj);
                 }
-                b"c:chart" => {
+                "c:chart" => {
                     self.chart.set_attributes(reader, e);
                 }
-                b"c:printSettings" => {
+                "c:printSettings" => {
                     let mut obj = PrintSettings::default();
                     obj.set_attributes(reader, e);
                     self.set_print_settings(obj);
                 }
-                b"c:spPr" => {
+                "c:spPr" => {
                     let mut obj = ShapeProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_shape_properties(obj);
@@ -149,18 +149,18 @@ impl ChartSpace {
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().into_inner() {
-                b"c:date1904" => {
+                "c:date1904" => {
                     let mut obj = Date1904::default();
                     obj.set_attributes(reader, e);
                     self.set_date1904(obj);
                 }
-                b"c:lang" => {
+                "c:lang" => {
                     self.editing_language.set_attributes(reader, e);
                 }
-                b"c:roundedCorners" => {
+                "c:roundedCorners" => {
                     self.rounded_corners.set_attributes(reader, e);
                 }
-                b"c:style" => {
+                "c:style" => {
                     let mut obj = Style::default();
                     obj.set_attributes(reader, e, false);
                     self.set_style(obj);
@@ -168,7 +168,7 @@ impl ChartSpace {
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:chartSpace" {
+                if e.name().into_inner() == "c:chartSpace" {
                     return;
                 }
             },

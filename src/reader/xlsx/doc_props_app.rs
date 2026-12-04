@@ -25,7 +25,7 @@ pub(crate) fn read<R: io::Read + io::Seek>(
     loop {
         match reader.read_event_into(&mut buf) {
             Ok(Event::Start(ref e)) => {
-                if e.name().into_inner() == b"Properties" {
+                if e.name().into_inner() == "Properties" {
                     spreadsheet
                         .get_properties_mut()
                         .set_attributes_app(&mut reader, e);

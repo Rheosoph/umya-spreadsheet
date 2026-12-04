@@ -33,10 +33,10 @@ impl WorksheetSource {
         e: &BytesStart,
     ) {
         let mut address = Address::default();
-        if let Some(v) = get_attribute(e, b"ref") {
+        if let Some(v) = get_attribute(e, "ref") {
             address.get_range_mut().set_range(v);
         }
-        if let Some(v) = get_attribute(e, b"sheet") {
+        if let Some(v) = get_attribute(e, "sheet") {
             address.set_sheet_name(v);
         }
         self.set_address(address);

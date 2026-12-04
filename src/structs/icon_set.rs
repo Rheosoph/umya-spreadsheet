@@ -62,12 +62,12 @@ impl IconSet {
             reader,
                 Event::Empty(ref e) => {
                     match e.name().into_inner() {
-                        b"cfvo" => {
+                        "cfvo" => {
                             let mut obj = ConditionalFormatValueObject::default();
                             obj.set_attributes(reader, e, true);
                             self.cfvo_collection.push(obj);
                         }
-                        b"color" => {
+                        "color" => {
                             let mut obj = Color::default();
                             obj.set_attributes(reader, e, true);
                             self.color_collection.push(obj);
@@ -76,7 +76,7 @@ impl IconSet {
                     }
                 },
                 Event::End(ref e) => {
-                    if e.name().into_inner() == b"dataBar" {
+                    if e.name().into_inner() == "dataBar" {
                         return
                     }
                 },

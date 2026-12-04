@@ -133,31 +133,31 @@ impl LineChart {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().into_inner() {
-                b"c:ser" => {
+                "c:ser" => {
                     let mut obj = AreaChartSeries::default();
                     obj.set_attributes(reader, e);
                     self.get_area_chart_series_list_mut()
                         .add_area_chart_series(obj);
                 }
-                b"c:dLbls" => {
+                "c:dLbls" => {
                     self.data_labels.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().into_inner() {
-                b"c:grouping" => {
+                "c:grouping" => {
                     self.grouping.set_attributes(reader, e);
                 }
-                b"c:varyColors" => {
+                "c:varyColors" => {
                     self.vary_colors.set_attributes(reader, e);
                 }
-                b"c:marker" => {
+                "c:marker" => {
                     self.show_marker.set_attributes(reader, e);
                 }
-                b"c:smooth" => {
+                "c:smooth" => {
                     self.smooth.set_attributes(reader, e);
                 }
-                b"c:axId" => {
+                "c:axId" => {
                     let mut obj = AxisId::default();
                     obj.set_attributes(reader, e);
                     self.add_axis_id(obj);
@@ -165,7 +165,7 @@ impl LineChart {
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:lineChart" {
+                if e.name().into_inner() == "c:lineChart" {
                     return;
                 }
             },

@@ -172,43 +172,43 @@ impl DataValidation {
         e: &BytesStart,
         empty_flg: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"type") {
+        if let Some(v) = get_attribute(e, "type") {
             self.r#type.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"operator") {
+        if let Some(v) = get_attribute(e, "operator") {
             self.operator.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"allowBlank") {
+        if let Some(v) = get_attribute(e, "allowBlank") {
             self.allow_blank.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"showInputMessage") {
+        if let Some(v) = get_attribute(e, "showInputMessage") {
             self.show_input_message.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"showErrorMessage") {
+        if let Some(v) = get_attribute(e, "showErrorMessage") {
             self.show_error_message.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"errorTitle") {
+        if let Some(v) = get_attribute(e, "errorTitle") {
             self.error_title.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"error") {
+        if let Some(v) = get_attribute(e, "error") {
             self.error_messsage.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"promptTitle") {
+        if let Some(v) = get_attribute(e, "promptTitle") {
             self.prompt_title.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"prompt") {
+        if let Some(v) = get_attribute(e, "prompt") {
             self.prompt.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"sqref") {
+        if let Some(v) = get_attribute(e, "sqref") {
             self.sequence_of_references.set_sqref(v);
         }
 
@@ -218,19 +218,20 @@ impl DataValidation {
 
         let mut value: String = String::new();
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Text(e)) => {
                     value = e.unescape().unwrap().to_string();
                 }
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"formula1" => {
+                    "formula1" => {
                         self.formula1.set_value_string(std::mem::take(&mut value));
                     }
-                    b"formula2" => {
+                    "formula2" => {
                         self.formula2.set_value_string(std::mem::take(&mut value));
                     }
-                    b"dataValidation" => return,
+                    "dataValidation" => return,
                     _ => {}
                 },
                 Ok(Event::Eof) => panic!("Error: Could not find {} end element", "dataValidation"),

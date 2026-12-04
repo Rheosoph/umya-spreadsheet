@@ -17,7 +17,7 @@ impl PhoneticRun {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"rPh" {
+                if e.name().into_inner() == "rPh" {
                     return
                 }
             },

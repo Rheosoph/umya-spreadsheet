@@ -155,42 +155,42 @@ impl ShapeProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                    b"a:pattFill" => {
+                    "a:pattFill" => {
                         let mut obj = PatternFill::default();
                         obj.set_attributes(reader, e);
                         self.set_pattern_fill(obj);
                     }
-                    b"a:xfrm" => {
+                    "a:xfrm" => {
                         let mut obj = Transform2D::default();
                         obj.set_attributes(reader, e);
                         self.set_transform2d(obj);
                     }
-                    b"a:prstGeom" => {
+                    "a:prstGeom" => {
                         let mut obj = PresetGeometry::default();
                         obj.set_attributes(reader, e);
                         self.set_geometry(obj);
                     }
-                    b"a:ln" => {
+                    "a:ln" => {
                         let mut obj = Outline::default();
                         obj.set_attributes(reader, e);
                         self.set_outline(obj);
                     }
-                    b"a:solidFill" => {
+                    "a:solidFill" => {
                         let mut obj = SolidFill::default();
                         obj.set_attributes(reader, e);
                         self.set_solid_fill(obj);
                     }
-                    b"a:effectLst" => {
+                    "a:effectLst" => {
                         let mut obj = EffectList::default();
                         obj.set_attributes(reader, e, false);
                         self.set_effect_list(obj);
                     }
-                    b"a:scene3d" => {
+                    "a:scene3d" => {
                         let mut obj = Scene3DType::default();
                         obj.set_attributes(reader, e);
                         self.set_scene_3d_type(obj);
                     }
-                    b"a:sp3d" => {
+                    "a:sp3d" => {
                         let mut obj = Shape3DType::default();
                         obj.set_attributes(reader, e);
                         self.set_shape_3d_type(obj);
@@ -199,14 +199,14 @@ impl ShapeProperties {
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().0 == b"a:noFill" {
+                if e.name().0 == "a:noFill" {
                     let mut obj = NoFill::default();
                     obj.set_attributes(reader, e, true);
                     self.set_no_fill(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:spPr" {
+                if e.name().0 == "c:spPr" {
                     return;
                 }
             },

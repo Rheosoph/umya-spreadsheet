@@ -354,17 +354,17 @@ impl Cell {
         let mut type_value: String = String::new();
         let mut cell_reference: String = String::new();
 
-        if let Some(v) = get_attribute(e, b"r") {
+        if let Some(v) = get_attribute(e, "r") {
             cell_reference = v;
             self.coordinate.set_coordinate(&cell_reference);
         }
 
-        if let Some(v) = get_attribute(e, b"s") {
+        if let Some(v) = get_attribute(e, "s") {
             let style = stylesheet.get_style(v.parse::<usize>().unwrap());
             self.set_style(style);
         }
 
-        if let Some(v) = get_attribute(e, b"t") {
+        if let Some(v) = get_attribute(e, "t") {
             type_value = v;
         }
 
@@ -376,19 +376,20 @@ impl Cell {
 
         let mut string_value: String = String::new();
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Text(e)) => string_value = e.unescape().unwrap().to_string(),
                 Ok(Event::Start(ref e)) => match e.name().into_inner() {
-                    b"f" => {
+                    "f" => {
                         let mut obj = CellFormula::default();
                         obj.set_attributes(reader, e, false, &cell_reference, formula_shared_list);
                         self.cell_value.set_formula_obj(obj);
                     }
-                    b"t" => {
+                    "t" => {
                         if let Some(Ok(attribute)) = e.attributes().next() {
-                            if attribute.key.into_inner() == b"xml:space"
-                                && attribute.value.as_ref() == b"preserve"
+                            if attribute.key.into_inner() == "xml:space"
+                                && attribute.value.as_ref() == "preserve"
                             {
                                 reader.config_mut().trim_text(false);
                             }
@@ -397,14 +398,14 @@ impl Cell {
                     _ => (),
                 },
                 Ok(Event::Empty(ref e)) => {
-                    if e.name().into_inner() == b"f" {
+                    if e.name().into_inner() == "f" {
                         let mut obj = CellFormula::default();
                         obj.set_attributes(reader, e, true, &cell_reference, formula_shared_list);
                         self.cell_value.set_formula_obj(obj);
                     }
                 }
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"v" => match type_value.as_str() {
+                    "v" => match type_value.as_str() {
                         "str" => {
                             self.set_value_string_crate(&string_value);
                         }
@@ -428,13 +429,13 @@ impl Cell {
                         }
                         _ => {}
                     },
-                    b"is" => {
+                    "is" => {
                         if type_value == "inlineStr" {
                             self.set_value_crate(&string_value);
                         }
                     }
-                    b"c" => return,
-                    b"t" => {
+                    "c" => return,
+                    "t" => {
                         reader.config_mut().trim_text(true);
                     }
                     _ => (),

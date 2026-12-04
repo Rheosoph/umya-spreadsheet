@@ -94,23 +94,23 @@ impl ObjectAnchor {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"from" => {
+                    "from" => {
                         self.from_marker.set_attributes(reader, e);
                     }
-                    b"xdr:from" => {
+                    "xdr:from" => {
                         self.from_marker.set_attributes(reader, e);
                     }
-                    b"to" => {
+                    "to" => {
                         self.to_marker.set_attributes(reader, e);
                     }
-                    b"xdr:to" => {
+                    "xdr:to" => {
                         self.to_marker.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"anchor" {
+                if e.name().into_inner() == "anchor" {
                     return
                 }
             },

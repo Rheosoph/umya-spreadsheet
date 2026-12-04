@@ -276,25 +276,25 @@ impl CategoryAxis {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().into_inner() {
-                b"c:title" => {
+                "c:title" => {
                     let mut obj = Title::default();
                     obj.set_attributes(reader, e);
                     self.set_title(obj);
                 }
-                b"c:scaling" => {
+                "c:scaling" => {
                     self.scaling.set_attributes(reader, e);
                 }
-                b"c:spPr" => {
+                "c:spPr" => {
                     let mut obj = ShapeProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_shape_properties(obj);
                 }
-                b"c:txPr" => {
+                "c:txPr" => {
                     let mut obj = TextProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_text_properties(obj);
                 }
-                b"c:majorGridlines" => {
+                "c:majorGridlines" => {
                     let mut obj = MajorGridlines::default();
                     obj.set_attributes(reader, e, false);
                     self.set_major_gridlines(obj);
@@ -302,51 +302,51 @@ impl CategoryAxis {
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().into_inner() {
-                b"c:axId" => {
+                "c:axId" => {
                     self.axis_id.set_attributes(reader, e);
                 }
-                b"c:delete" => {
+                "c:delete" => {
                     self.delete.set_attributes(reader, e);
                 }
-                b"c:axPos" => {
+                "c:axPos" => {
                     self.axis_position.set_attributes(reader, e);
                 }
-                b"c:majorGridlines" => {
+                "c:majorGridlines" => {
                     let mut obj = MajorGridlines::default();
                     obj.set_attributes(reader, e, true);
                     self.set_major_gridlines(obj);
                 }
-                b"c:majorTickMark" => {
+                "c:majorTickMark" => {
                     self.major_tick_mark.set_attributes(reader, e);
                 }
-                b"c:minorTickMark" => {
+                "c:minorTickMark" => {
                     self.minor_tick_mark.set_attributes(reader, e);
                 }
-                b"c:tickLblPos" => {
+                "c:tickLblPos" => {
                     self.tick_label_position.set_attributes(reader, e);
                 }
-                b"c:crossAx" => {
+                "c:crossAx" => {
                     self.crossing_axis.set_attributes(reader, e);
                 }
-                b"c:crosses" => {
+                "c:crosses" => {
                     self.crosses.set_attributes(reader, e);
                 }
-                b"c:auto" => {
+                "c:auto" => {
                     self.auto_labeled.set_attributes(reader, e);
                 }
-                b"c:lblAlgn" => {
+                "c:lblAlgn" => {
                     self.label_alignment.set_attributes(reader, e);
                 }
-                b"c:lblOffset" => {
+                "c:lblOffset" => {
                     self.label_offset.set_attributes(reader, e);
                 }
-                b"c:noMultiLvlLbl" => {
+                "c:noMultiLvlLbl" => {
                     self.no_multi_level_labels.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:catAx" {
+                if e.name().into_inner() == "c:catAx" {
                     return;
                 }
             },

@@ -82,13 +82,13 @@ impl PieChart {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                    b"c:ser" => {
+                    "c:ser" => {
                         let mut obj = AreaChartSeries::default();
                         obj.set_attributes(reader, e);
                         self.get_area_chart_series_list_mut()
                             .add_area_chart_series(obj);
                         }
-                    b"c:dLbls" => {
+                    "c:dLbls" => {
                         self.data_labels.set_attributes(reader, e);
                     }
                     _ => (),
@@ -96,17 +96,17 @@ impl PieChart {
             },
             Event::Empty(ref e) => {
                 match e.name().0 {
-                    b"c:varyColors" => {
+                    "c:varyColors" => {
                         self.vary_colors.set_attributes(reader, e);
                     }
-                    b"c:firstSliceAng" => {
+                    "c:firstSliceAng" => {
                         self.first_slice_angle.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:pieChart" {
+                if e.name().0 == "c:pieChart" {
                     return;
                 }
             },

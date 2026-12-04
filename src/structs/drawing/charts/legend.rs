@@ -94,17 +94,17 @@ impl Legend {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().into_inner() {
-                b"c:layout" => {
+                "c:layout" => {
                     let mut obj = Layout::default();
                     obj.set_attributes(reader, e, false);
                     self.set_layout(obj);
                 }
-                b"c:spPr" => {
+                "c:spPr" => {
                     let mut obj = ShapeProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_shape_properties(obj);
                 }
-                b"c:txPr" => {
+                "c:txPr" => {
                     let mut obj = TextProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_text_properties(obj);
@@ -112,21 +112,21 @@ impl Legend {
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().into_inner() {
-                b"c:legendPos" => {
+                "c:legendPos" => {
                     self.legend_position.set_attributes(reader, e);
                 }
-                b"c:layout" => {
+                "c:layout" => {
                     let mut obj = Layout::default();
                     obj.set_attributes(reader, e, true);
                     self.set_layout(obj);
                 }
-                b"c:overlay" => {
+                "c:overlay" => {
                     self.overlay.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"c:legend" {
+                if  e.name().into_inner() == "c:legend" {
                     return;
                 }
             },

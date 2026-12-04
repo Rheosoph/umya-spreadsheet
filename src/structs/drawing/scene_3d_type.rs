@@ -46,12 +46,12 @@ impl Scene3DType {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:camera" => {
+                    "a:camera" => {
                         let mut obj = Camera::default();
                         obj.set_attributes(reader, e, true);
                         self.set_camera(obj);
                     }
-                    b"a:lightRig" => {
+                    "a:lightRig" => {
                         let mut obj = LightRig::default();
                         obj.set_attributes(reader, e, true);
                         self.set_light_rig(obj);
@@ -61,12 +61,12 @@ impl Scene3DType {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:camera" => {
+                    "a:camera" => {
                         let mut obj = Camera::default();
                         obj.set_attributes(reader, e, false);
                         self.set_camera(obj);
                     }
-                    b"a:lightRig" => {
+                    "a:lightRig" => {
                         let mut obj = LightRig::default();
                         obj.set_attributes(reader, e, false);
                         self.set_light_rig(obj);
@@ -75,7 +75,7 @@ impl Scene3DType {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:scene3d" {
+                if e.name().into_inner() == "a:scene3d" {
                     return;
                 }
             },

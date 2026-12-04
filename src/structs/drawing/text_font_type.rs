@@ -65,16 +65,16 @@ impl TextFontType {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"typeface") {
+        if let Some(v) = get_attribute(e, "typeface") {
             self.set_typeface(v);
         }
-        if let Some(v) = get_attribute(e, b"pitchFamily") {
+        if let Some(v) = get_attribute(e, "pitchFamily") {
             self.set_pitch_family(v);
         }
-        if let Some(v) = get_attribute(e, b"charset") {
+        if let Some(v) = get_attribute(e, "charset") {
             self.set_charset(v);
         }
-        if let Some(v) = get_attribute(e, b"panose") {
+        if let Some(v) = get_attribute(e, "panose") {
             self.set_panose(v);
         }
 
@@ -85,13 +85,13 @@ impl TextFontType {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:latin" {
+                if e.name().into_inner() == "a:latin" {
                     return;
                 }
-                if e.name().into_inner() == b"a:cs" {
+                if e.name().into_inner() == "a:cs" {
                     return;
                 }
-                if e.name().into_inner() == b"a:ea" {
+                if e.name().into_inner() == "a:ea" {
                     return;
                 }
             },

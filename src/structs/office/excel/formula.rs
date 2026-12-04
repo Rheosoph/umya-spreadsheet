@@ -36,13 +36,14 @@ impl Formula {
     ) {
         let mut value: String = String::new();
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Text(e)) => {
                     value = e.unescape().unwrap().to_string();
                 }
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"xm:f" => {
+                    "xm:f" => {
                         let mut obj = Address::default();
                         obj.set_address(value);
                         self.value = obj;

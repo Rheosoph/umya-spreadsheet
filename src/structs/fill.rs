@@ -119,7 +119,7 @@ impl Fill {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"patternFill" {
+                if e.name().into_inner() == "patternFill" {
                     let mut obj = PatternFill::default();
                     obj.set_attributes(reader, e, true);
                     self.set_pattern_fill(obj);
@@ -127,12 +127,12 @@ impl Fill {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"patternFill" => {
+                    "patternFill" => {
                         let mut obj = PatternFill::default();
                         obj.set_attributes(reader, e, false);
                         self.set_pattern_fill(obj);
                     }
-                    b"gradientFill" => {
+                    "gradientFill" => {
                         let mut obj = GradientFill::default();
                         obj.set_attributes(reader, e);
                         self.set_gradient_fill(obj);
@@ -141,7 +141,7 @@ impl Fill {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"fill" {
+                if e.name().into_inner() == "fill" {
                     return
                 }
             },

@@ -51,16 +51,16 @@ impl StringReference {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().0 {
-                b"c:f" => {
+                "c:f" => {
                     self.formula.set_attributes(reader, e);
                 }
-                b"c:strCache" => {
+                "c:strCache" => {
                     self.string_cache.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:strRef" {
+                if e.name().0 == "c:strRef" {
                     return;
                 }
             },

@@ -120,18 +120,18 @@ impl Shape {
             reader,
                 Event::Start(ref e) => {
                     match e.name().into_inner() {
-                        b"xdr:nvSpPr" => {
+                        "xdr:nvSpPr" => {
                             self.non_visual_shape_properties.set_attributes(reader, e);
                         }
-                        b"xdr:spPr" => {
+                        "xdr:spPr" => {
                             self.shape_properties.set_attributes(reader, e, drawing_relationships);
                         }
-                        b"xdr:style" => {
+                        "xdr:style" => {
                             let mut obj = ShapeStyle::default();
                             obj.set_attributes(reader, e);
                             self.set_shape_style(obj);
                         }
-                        b"xdr:txBody" => {
+                        "xdr:txBody" => {
                             let mut obj = TextBody::default();
                             obj.set_attributes(reader, e);
                             self.set_text_body(obj);
@@ -140,7 +140,7 @@ impl Shape {
                     }
                 },
                 Event::End(ref e) => {
-                    if e.name().into_inner() == b"xdr:sp" {
+                    if e.name().into_inner() == "xdr:sp" {
                         return;
                     }
                 },

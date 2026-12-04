@@ -38,9 +38,9 @@ impl NumberingFormat {
         e: &BytesStart,
     ) {
         self.format_code
-            .set_value_string(get_attribute(e, b"formatCode").unwrap());
+            .set_value_string(get_attribute(e, "formatCode").unwrap());
         self.source_linked
-            .set_value_string(get_attribute(e, b"sourceLinked").unwrap());
+            .set_value_string(get_attribute(e, "sourceLinked").unwrap());
     }
 
     pub(crate) fn write_to(&self, writer: &mut Writer<Cursor<Vec<u8>>>) {

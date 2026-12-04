@@ -36,14 +36,14 @@ impl Stretch {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:fillRect" {
+                if e.name().into_inner() == "a:fillRect" {
                     let mut fill_rectangle = FillRectangle::default();
                     fill_rectangle.set_attributes(reader, e);
                     self.set_fill_rectangle(fill_rectangle);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:stretch" {
+                if e.name().into_inner() == "a:stretch" {
                     return;
                 }
             },

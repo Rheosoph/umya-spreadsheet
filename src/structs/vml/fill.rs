@@ -91,11 +91,11 @@ impl Fill {
         set_string_from_xml!(self, e, on, "on");
         set_string_from_xml!(self, e, focus_size, "focussize");
 
-        if let Some(relid) = get_attribute(e, b"o:relid") {
+        if let Some(relid) = get_attribute(e, "o:relid") {
             if let Some(rel) = drawing_relationships {
                 let relationship = rel.get_relationship_by_rid(&relid);
                 let mut obj = MediaObject::default();
-                obj.set_image_title(get_attribute(e, b"o:title").unwrap());
+                obj.set_image_title(get_attribute(e, "o:title").unwrap());
                 obj.set_image_name(relationship.get_raw_file().get_file_name());
                 obj.set_image_data(relationship.get_raw_file().get_file_data());
                 self.set_image(obj);

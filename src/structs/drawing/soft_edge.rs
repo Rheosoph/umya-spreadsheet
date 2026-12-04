@@ -30,7 +30,7 @@ impl SoftEdge {
         e: &BytesStart,
     ) {
         self.radius
-            .set_value_string(get_attribute(e, b"rad").unwrap());
+            .set_value_string(get_attribute(e, "rad").unwrap());
     }
 
     pub(crate) fn write_to(&self, writer: &mut Writer<Cursor<Vec<u8>>>) {

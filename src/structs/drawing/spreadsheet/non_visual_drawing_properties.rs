@@ -56,9 +56,9 @@ impl NonVisualDrawingProperties {
         e: &BytesStart,
         empty_flg: bool,
     ) {
-        self.id.set_value_string(get_attribute(e, b"id").unwrap());
+        self.id.set_value_string(get_attribute(e, "id").unwrap());
         self.name
-            .set_value_string(get_attribute(e, b"name").unwrap());
+            .set_value_string(get_attribute(e, "name").unwrap());
         set_string_from_xml!(self, e, hidden, "hidden");
 
         if empty_flg {
@@ -68,7 +68,7 @@ impl NonVisualDrawingProperties {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:cNvPr" {
+                if e.name().into_inner() == "xdr:cNvPr" {
                     return;
                 }
             },

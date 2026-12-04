@@ -40,7 +40,7 @@ impl AutoFill {
                 self.value.set_value_string(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"x:AutoFill" {
+                if e.name().0 == "x:AutoFill" {
                     return
                 }
             },

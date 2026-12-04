@@ -65,22 +65,22 @@ impl PrintSettings {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                b"c:headerFooter" => {
+                "c:headerFooter" => {
                     self.header_footer.set_attributes(reader, e);
                 }
-                b"c:pageSetup" => {
+                "c:pageSetup" => {
                     self.page_setup.set_attributes(reader, e);
                 }
                 _ => (),
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().0 == b"c:pageMargins" {
+                if e.name().0 == "c:pageMargins" {
                     self.page_margins.set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:printSettings" {
+                if e.name().0 == "c:printSettings" {
                     return;
                 }
             },

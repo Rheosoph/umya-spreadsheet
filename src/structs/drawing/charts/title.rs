@@ -80,17 +80,17 @@ impl Title {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().0 {
-                b"c:tx" => {
+                "c:tx" => {
                     let mut obj = ChartText::default();
                     obj.set_attributes(reader, e);
                     self.set_chart_text(obj);
                 }
-                b"c:layout" => {
+                "c:layout" => {
                     let mut obj = Layout::default();
                     obj.set_attributes(reader, e, false);
                     self.set_layout(obj);
                 }
-                b"c:spPr" => {
+                "c:spPr" => {
                     let mut obj = ShapeProperties::default();
                     obj.set_attributes(reader, e);
                     self.set_shape_properties(obj);
@@ -98,10 +98,10 @@ impl Title {
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().0 {
-                b"c:overlay" => {
+                "c:overlay" => {
                     self.overlay.set_attributes(reader, e);
                 }
-                b"c:layout" => {
+                "c:layout" => {
                     let mut obj = Layout::default();
                     obj.set_attributes(reader, e, true);
                     self.set_layout(obj);
@@ -109,7 +109,7 @@ impl Title {
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:title" {
+                if e.name().0 == "c:title" {
                     return;
                 }
             },

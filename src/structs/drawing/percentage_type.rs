@@ -39,19 +39,19 @@ impl PercentageType {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:lum" {
+                if e.name().into_inner() == "a:lum" {
                     return;
                 }
-                if e.name().into_inner() == b"a:lumMod" {
+                if e.name().into_inner() == "a:lumMod" {
                     return;
                 }
-                if e.name().into_inner() == b"a:lumOff" {
+                if e.name().into_inner() == "a:lumOff" {
                     return;
                 }
-                if e.name().into_inner() == b"a:sat" {
+                if e.name().into_inner() == "a:sat" {
                     return;
                 }
-                if e.name().into_inner() == b"a:satMod" {
+                if e.name().into_inner() == "a:satMod" {
                     return;
                 }
             },

@@ -80,7 +80,7 @@ impl ParagraphProperties {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"rtl") {
+        if let Some(v) = get_attribute(e, "rtl") {
             self.set_right_to_left(v);
         }
         set_string_from_xml!(self, e, alignment, "algn");
@@ -93,12 +93,12 @@ impl ParagraphProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:defRPr" => {
+                "a:defRPr" => {
                     let mut obj = RunProperties::default();
                     obj.set_attributes(reader, e, false);
                     self.set_default_run_properties(obj);
                 }
-                b"a:lnSpc" => {
+                "a:lnSpc" => {
                     let mut obj = LineSpacing::default();
                     obj.set_attributes(reader, e);
                     self.set_line_spacing(obj);
@@ -107,14 +107,14 @@ impl ParagraphProperties {
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:defRPr" {
+                if e.name().into_inner() == "a:defRPr" {
                     let mut obj = RunProperties::default();
                     obj.set_attributes(reader, e, true);
                     self.set_default_run_properties(obj);
                 }
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"a:pPr" {
+                if  e.name().into_inner() == "a:pPr" {
                     return
                 }
             },

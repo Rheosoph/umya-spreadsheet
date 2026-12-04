@@ -1,4 +1,9 @@
-use quick_xml::events::attributes::Attribute;
+use quick_xml::{
+    Reader,
+    escape::EscapeError,
+    events::{BytesText, Event, attributes::Attribute},
+};
+use std::{borrow::Cow, io::BufRead};
 use std::path::{Component, Path, PathBuf};
 use std::string::FromUtf8Error;
 
@@ -6,8 +11,10 @@ use std::string::FromUtf8Error;
 macro_rules! xml_read_loop {
     ($reader:ident $(,$pat:pat => $result:expr)+ $(,)?) => {
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            let ev = match $reader.read_event_into(&mut buf) {
+            use $crate::reader::driver::ReadEventCoalesced as _;
+            let ev = match $reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(v) => v,
                 Err(e) => panic!("Error at position {}: {e:?}", $reader.buffer_position()),
             };
@@ -27,7 +34,7 @@ pub(crate) use crate::xml_read_loop;
 #[macro_export]
 macro_rules! set_string_from_xml {
     ($self:ident, $e:ident, $attr:ident, $xml_attr:expr) => {{
-        if let Some(v) = get_attribute($e, $xml_attr.as_bytes()) {
+        if let Some(v) = get_attribute($e, $xml_attr) {
             $self.$attr.set_value_string(v);
         }
     }};
@@ -78,7 +85,7 @@ pub(crate) fn normalize_path_to_str(path: &str) -> String {
 }
 
 #[inline]
-pub(crate) fn get_attribute(e: &quick_xml::events::BytesStart<'_>, key: &[u8]) -> Option<String> {
+pub(crate) fn get_attribute(e: &quick_xml::events::BytesStart<'_>, key: &str) -> Option<String> {
     e.attributes()
         .with_checks(false)
         .find_map(|attr| match attr {
@@ -91,5 +98,62 @@ pub(crate) fn get_attribute(e: &quick_xml::events::BytesStart<'_>, key: &[u8]) -
 
 #[inline]
 pub(crate) fn get_attribute_value(attr: &Attribute) -> Result<String, FromUtf8Error> {
-    String::from_utf8(attr.value.to_vec())
+    Ok(attr.value.to_string())
+}
+
+pub(crate) trait BytesTextCompat {
+    fn unescape(&self) -> Result<Cow<'_, str>, EscapeError>;
+}
+
+impl BytesTextCompat for BytesText<'_> {
+    fn unescape(&self) -> Result<Cow<'_, str>, EscapeError> {
+        quick_xml::escape::unescape(self)
+    }
+}
+
+/// quick-xml >= 0.38 splits `a &amp; b` into Text, GeneralRef and Text events.
+/// This merges such a run back into one Text event holding the raw (still escaped)
+/// source text, which is what quick-xml 0.37 produced.
+pub trait ReadEventCoalesced {
+    fn read_event_coalesced<'b>(
+        &mut self,
+        buf: &'b mut Vec<u8>,
+        stash: &mut Option<Event<'static>>,
+    ) -> quick_xml::Result<Event<'b>>;
+}
+
+impl<R: BufRead> ReadEventCoalesced for Reader<R> {
+    fn read_event_coalesced<'b>(
+        &mut self,
+        buf: &'b mut Vec<u8>,
+        stash: &mut Option<Event<'static>>,
+    ) -> quick_xml::Result<Event<'b>> {
+        if let Some(ev) = stash.take() {
+            return Ok(ev);
+        }
+        let mut text = String::new();
+        match self.read_event_into(buf)? {
+            Event::Text(t) => text.push_str(&t),
+            Event::GeneralRef(r) => push_ref(&mut text, &r),
+            other => return Ok(other),
+        }
+        let mut scratch = Vec::new();
+        loop {
+            match self.read_event_into(&mut scratch)? {
+                Event::Text(t) => text.push_str(&t),
+                Event::GeneralRef(r) => push_ref(&mut text, &r),
+                other => {
+                    *stash = Some(other.into_owned());
+                    return Ok(Event::Text(BytesText::from_escaped(text)));
+                }
+            }
+            scratch.clear();
+        }
+    }
+}
+
+fn push_ref(text: &mut String, name: &str) {
+    text.push('&');
+    text.push_str(name);
+    text.push(';');
 }

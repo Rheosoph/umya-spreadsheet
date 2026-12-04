@@ -59,11 +59,11 @@ impl NonVisualPictureProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:cNvPicPr" => {
+                    "xdr:cNvPicPr" => {
                         self.non_visual_picture_drawing_properties
                             .set_attributes(reader, e, false);
                         }
-                    b"xdr:cNvPr" => {
+                    "xdr:cNvPr" => {
                         self.non_visual_drawing_properties
                             .set_attributes(reader, e, false);
                         }
@@ -72,11 +72,11 @@ impl NonVisualPictureProperties {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:cNvPicPr" => {
+                    "xdr:cNvPicPr" => {
                         self.non_visual_picture_drawing_properties
                             .set_attributes(reader, e, true);
                         }
-                    b"xdr:cNvPr" => {
+                    "xdr:cNvPr" => {
                         self.non_visual_drawing_properties
                             .set_attributes(reader, e, true);
                         }
@@ -84,7 +84,7 @@ impl NonVisualPictureProperties {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:nvPicPr" {
+                if e.name().into_inner() == "xdr:nvPicPr" {
                     return;
                 }
             },

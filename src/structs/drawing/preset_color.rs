@@ -44,19 +44,19 @@ impl PresetColor {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.set_val(get_attribute(e, b"val").unwrap());
+        self.set_val(get_attribute(e, "val").unwrap());
 
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:alpha" {
+                if e.name().into_inner() == "a:alpha" {
                     let mut alpha = Alpha::default();
                     alpha.set_attributes(reader, e);
                     self.set_alpha(alpha);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:prstClr" {
+                if e.name().into_inner() == "a:prstClr" {
                     return
                 }
             },

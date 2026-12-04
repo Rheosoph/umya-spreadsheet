@@ -74,15 +74,15 @@ impl Paragraph {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:pPr" => {
+                    "a:pPr" => {
                         self.paragraph_properties.set_attributes(reader, e, false);
                     }
-                    b"a:r" => {
+                    "a:r" => {
                         let mut run = Run::default();
                         run.set_attributes(reader, e);
                         self.add_run(run);
                     }
-                    b"a:endParaRPr" => {
+                    "a:endParaRPr" => {
                         let mut run_properties = RunProperties::default();
                         run_properties.set_attributes(reader, e, false);
                         self.set_end_para_run_properties(run_properties);
@@ -92,10 +92,10 @@ impl Paragraph {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:pPr" => {
+                    "a:pPr" => {
                         self.paragraph_properties.set_attributes(reader, e, true);
                     }
-                    b"a:endParaRPr" => {
+                    "a:endParaRPr" => {
                         let mut run_properties = RunProperties::default();
                         run_properties.set_attributes(reader, e, true);
                         self.set_end_para_run_properties(run_properties);
@@ -104,7 +104,7 @@ impl Paragraph {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:p" {
+                if e.name().into_inner() == "a:p" {
                     return;
                 }
             },

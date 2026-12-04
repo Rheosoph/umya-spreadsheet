@@ -1,3 +1,4 @@
+use crate::reader::driver::BytesTextCompat;
 // c:v
 use crate::writer::driver::*;
 use crate::xml_read_loop;
@@ -32,7 +33,7 @@ impl NumericValue {
                 self.set_text(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:v" {
+                if e.name().0 == "c:v" {
                     return;
                 }
             },

@@ -65,12 +65,12 @@ impl MergeCells {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"mergeCell" {
-                    self.add_range(get_attribute(e, b"ref").unwrap());
+                if e.name().into_inner() == "mergeCell" {
+                    self.add_range(get_attribute(e, "ref").unwrap());
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"mergeCells" {
+                if e.name().into_inner() == "mergeCells" {
                     return
                 }
             },

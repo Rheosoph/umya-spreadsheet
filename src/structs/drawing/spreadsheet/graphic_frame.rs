@@ -97,14 +97,14 @@ impl GraphicFrame {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:nvGraphicFramePr" => {
+                    "xdr:nvGraphicFramePr" => {
                         self.non_visual_graphic_frame_properties
                             .set_attributes(reader, e);
                         }
-                    b"xdr:xfrm" => {
+                    "xdr:xfrm" => {
                         self.transform.set_attributes(reader, e);
                     }
-                    b"a:graphic" => {
+                    "a:graphic" => {
                         self.graphic
                             .set_attributes(reader, e, drawing_relationships);
                         }
@@ -112,7 +112,7 @@ impl GraphicFrame {
                 }
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"xdr:graphicFrame" {
+                if  e.name().into_inner() == "xdr:graphicFrame" {
                     return
                 }
             },

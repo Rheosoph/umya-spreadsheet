@@ -38,7 +38,7 @@ impl GroupShapeProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                    b"a:xfrm" => {
+                    "a:xfrm" => {
                         let mut obj = Transform2D::default();
                         obj.set_attributes(reader, e);
                         self.set_transform2d(obj);
@@ -47,7 +47,7 @@ impl GroupShapeProperties {
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"xdr:grpSpPr" {
+                if e.name().0 == "xdr:grpSpPr" {
                     return;
                 }
             },

@@ -36,12 +36,12 @@ impl NumberingCache {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().0 == b"c:formatCode" {
+                if e.name().0 == "c:formatCode" {
                     self.format_code.set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-               if e.name().0 == b"c:numCache" {
+               if e.name().0 == "c:numCache" {
                    return;
                }
             },

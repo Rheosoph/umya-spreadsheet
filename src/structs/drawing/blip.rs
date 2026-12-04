@@ -50,11 +50,11 @@ impl Blip {
         drawing_relationships: &RawRelationships,
         empty_flag: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"cstate") {
+        if let Some(v) = get_attribute(e, "cstate") {
             self.set_cstate(v);
         }
 
-        let picture_id = get_attribute(e, b"r:embed").unwrap();
+        let picture_id = get_attribute(e, "r:embed").unwrap();
         let relationship = drawing_relationships.get_relationship_by_rid(&picture_id);
         self.get_image_mut()
             .set_image_name(relationship.get_raw_file().get_file_name());
@@ -68,7 +68,7 @@ impl Blip {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:blip" {
+                if e.name().into_inner() == "a:blip" {
                     return
                 }
             },

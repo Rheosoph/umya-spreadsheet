@@ -40,7 +40,7 @@ impl MoveWithCells {
                 self.value.set_value_string(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"x:MoveWithCells" {
+                if e.name().0 == "x:MoveWithCells" {
                     return
                 }
             },

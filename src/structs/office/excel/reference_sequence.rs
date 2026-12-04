@@ -68,13 +68,14 @@ impl ReferenceSequence {
     ) {
         let mut value: String = String::new();
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Text(e)) => {
                     value = e.unescape().unwrap().to_string();
                 }
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"xm:sqref" => {
+                    "xm:sqref" => {
                         self.set_sqref(value);
                         value = String::new();
                         return;

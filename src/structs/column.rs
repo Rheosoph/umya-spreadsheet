@@ -181,7 +181,7 @@ impl Column {
         set_string_from_xml!(self, e, hidden, "hidden");
         set_string_from_xml!(self, e, best_fit, "bestFit");
 
-        if let Some(v) = get_attribute(e, b"style") {
+        if let Some(v) = get_attribute(e, "style") {
             let style = stylesheet.get_style(v.parse::<usize>().unwrap());
             self.set_style(style);
         }

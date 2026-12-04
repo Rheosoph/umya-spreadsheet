@@ -64,7 +64,7 @@ impl FontScheme {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"name") {
+        if let Some(v) = get_attribute(e, "name") {
             self.name.set_value(v);
         }
 
@@ -72,17 +72,17 @@ impl FontScheme {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:majorFont" => {
+                "a:majorFont" => {
                     self.major_font.set_attributes(reader, e);
                 }
-                b"a:minorFont" => {
+                "a:minorFont" => {
                     self.minor_font.set_attributes(reader, e);
                 }
                 _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:fontScheme" {
+                if e.name().into_inner() == "a:fontScheme" {
                     return
                 }
             },

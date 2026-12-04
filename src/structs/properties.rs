@@ -225,19 +225,19 @@ impl Properties {
                 value = e.unescape().unwrap().to_string();
             },
             Event::End(ref e) => match e.name().into_inner() {
-                b"dc:title" => {self.set_title(std::mem::take(&mut value));},
-                b"dc:subject" => {self.set_subject(std::mem::take(&mut value));},
-                b"dc:creator" => {self.set_creator(std::mem::take(&mut value));},
-                b"cp:keywords" => {self.set_keywords(std::mem::take(&mut value));},
-                b"dc:description" => {self.set_description(std::mem::take(&mut value));},
-                b"cp:lastModifiedBy" => {self.set_last_modified_by(std::mem::take(&mut value));},
-                b"cp:revision" => {self.set_revision(std::mem::take(&mut value));},
-                b"dcterms:created" => {self.set_created(std::mem::take(&mut value));},
-                b"dcterms:modified" => {self.set_modified(std::mem::take(&mut value));},
-                b"cp:category" => {self.set_category(std::mem::take(&mut value));},
-                b"cp:version" => {self.set_version(std::mem::take(&mut value));},
-                b"Manager" => {self.set_manager(std::mem::take(&mut value));},
-                b"Company" => {self.set_company(std::mem::take(&mut value));},
+                "dc:title" => {self.set_title(std::mem::take(&mut value));},
+                "dc:subject" => {self.set_subject(std::mem::take(&mut value));},
+                "dc:creator" => {self.set_creator(std::mem::take(&mut value));},
+                "cp:keywords" => {self.set_keywords(std::mem::take(&mut value));},
+                "dc:description" => {self.set_description(std::mem::take(&mut value));},
+                "cp:lastModifiedBy" => {self.set_last_modified_by(std::mem::take(&mut value));},
+                "cp:revision" => {self.set_revision(std::mem::take(&mut value));},
+                "dcterms:created" => {self.set_created(std::mem::take(&mut value));},
+                "dcterms:modified" => {self.set_modified(std::mem::take(&mut value));},
+                "cp:category" => {self.set_category(std::mem::take(&mut value));},
+                "cp:version" => {self.set_version(std::mem::take(&mut value));},
+                "Manager" => {self.set_manager(std::mem::take(&mut value));},
+                "Company" => {self.set_company(std::mem::take(&mut value));},
                 _ => {}
             },
             Event::Eof => return,
@@ -254,8 +254,8 @@ impl Properties {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner(){
-                    b"Manager" => {value = String::new();},
-                    b"Company" => {value = String::new();},
+                    "Manager" => {value = String::new();},
+                    "Company" => {value = String::new();},
                     _ => {}
                 }
             },
@@ -263,8 +263,8 @@ impl Properties {
                 value = e.unescape().unwrap().to_string();
             },
             Event::End(ref e) => match e.name().into_inner() {
-                b"Manager" => {self.set_manager(std::mem::take(&mut value));}
-                b"Company" => {self.set_company(std::mem::take(&mut value));}
+                "Manager" => {self.set_manager(std::mem::take(&mut value));}
+                "Company" => {self.set_company(std::mem::take(&mut value));}
                 _ =>{}
             },
             Event::Eof => return,

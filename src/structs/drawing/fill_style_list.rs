@@ -71,12 +71,12 @@ impl FillStyleList {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:solidFill" => {
+                    "a:solidFill" => {
                         let mut obj = SolidFill::default();
                         obj.set_attributes(reader, e);
                         self.solid_fill.push(obj);
                     }
-                    b"a:gradFill" => {
+                    "a:gradFill" => {
                         let mut obj = GradientFill::default();
                         obj.set_attributes(reader, e);
                         self.gradient_fill_collection.push(obj);
@@ -85,7 +85,7 @@ impl FillStyleList {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:fillStyleLst" {
+                if e.name().into_inner() == "a:fillStyleLst" {
                     return
                 }
             },

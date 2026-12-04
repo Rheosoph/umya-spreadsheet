@@ -151,11 +151,11 @@ impl NumberingFormat {
         _reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.number_format_id = get_attribute(e, b"numFmtId")
+        self.number_format_id = get_attribute(e, "numFmtId")
             .unwrap()
             .parse::<u32>()
             .unwrap();
-        self.format_code = escape::unescape(get_attribute(e, b"formatCode").unwrap().as_str())
+        self.format_code = escape::unescape(get_attribute(e, "formatCode").unwrap().as_str())
             .unwrap()
             .to_string()
             .into_boxed_str();

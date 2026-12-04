@@ -103,13 +103,13 @@ impl Area3DChart {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"c:ser" => {
+                    "c:ser" => {
                         let mut obj = AreaChartSeries::default();
                         obj.set_attributes(reader, e);
                         self.get_area_chart_series_list_mut()
                             .add_area_chart_series(obj);
                         }
-                    b"c:dLbls" => {
+                    "c:dLbls" => {
                         let mut obj = DataLabels::default();
                         obj.set_attributes(reader, e);
                         self.set_data_labels(obj);
@@ -119,13 +119,13 @@ impl Area3DChart {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"c:grouping" => {
+                    "c:grouping" => {
                         self.grouping.set_attributes(reader, e);
                     }
-                    b"c:varyColors" => {
+                    "c:varyColors" => {
                         self.vary_colors.set_attributes(reader, e);
                     }
-                    b"c:axId" => {
+                    "c:axId" => {
                         let mut obj = AxisId::default();
                         obj.set_attributes(reader, e);
                         self.add_axis_id(obj);
@@ -134,7 +134,7 @@ impl Area3DChart {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:area3DChart" {
+                if e.name().into_inner() == "c:area3DChart" {
                     return;
                 }
             },

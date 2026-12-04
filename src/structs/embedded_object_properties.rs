@@ -103,7 +103,7 @@ impl EmbeddedObjectProperties {
         e: &BytesStart,
         relationships: &RawRelationships,
     ) {
-        let r_id = get_attribute(e, b"r:id").unwrap();
+        let r_id = get_attribute(e, "r:id").unwrap();
         let attached_file = relationships.get_relationship_by_rid(&r_id).get_raw_file();
 
         self.get_image_mut()
@@ -117,12 +117,12 @@ impl EmbeddedObjectProperties {
         xml_read_loop!(
             reader,
                 Event::Start(ref e) => {
-                    if e.name().into_inner() == b"anchor" {
+                    if e.name().into_inner() == "anchor" {
                         self.object_anchor.set_attributes(reader, e);
                     }
                 },
                 Event::End(ref e) => {
-                    if e.name().into_inner() == b"objectPr" {
+                    if e.name().into_inner() == "objectPr" {
                         return
                     }
                 },

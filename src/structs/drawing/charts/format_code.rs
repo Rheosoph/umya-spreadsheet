@@ -1,3 +1,4 @@
+use crate::reader::driver::BytesTextCompat;
 // c:formatCode
 use crate::writer::driver::*;
 use quick_xml::events::{BytesStart, Event};
@@ -33,7 +34,7 @@ impl FormatCode {
                 self.set_text(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:formatCode" {
+                if e.name().0 == "c:formatCode" {
                     return;
                 }
             },

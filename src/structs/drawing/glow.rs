@@ -42,19 +42,19 @@ impl Glow {
         e: &BytesStart,
     ) {
         self.radius
-            .set_value_string(get_attribute(e, b"rad").unwrap());
+            .set_value_string(get_attribute(e, "rad").unwrap());
 
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:schemeClr" {
+                if e.name().into_inner() == "a:schemeClr" {
                     let mut obj = SchemeColor::default();
                     obj.set_attributes(reader, e, false);
                     self.set_scheme_color(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:glow" {
+                if e.name().into_inner() == "a:glow" {
                     return;
                 }
             },

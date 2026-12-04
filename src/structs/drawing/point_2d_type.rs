@@ -53,8 +53,8 @@ impl Point2DType {
             reader,
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"a:off" => return,
-                    b"a:chOff" => return,
+                    "a:off" => return,
+                    "a:chOff" => return,
                     _ => (),
                 }
             },

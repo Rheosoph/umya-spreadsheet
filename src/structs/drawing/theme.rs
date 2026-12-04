@@ -533,19 +533,19 @@ impl Theme {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"name") {
+        if let Some(v) = get_attribute(e, "name") {
             self.name.set_value(v);
         }
 
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:themeElements" {
+                if e.name().into_inner() == "a:themeElements" {
                     self.theme_elements.set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:theme" {
+                if e.name().into_inner() == "a:theme" {
                     return
                 }
             },

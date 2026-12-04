@@ -103,13 +103,13 @@ impl ScatterChart {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                b"c:ser" => {
+                "c:ser" => {
                     let mut obj = AreaChartSeries::default();
                     obj.set_attributes(reader, e);
                     self.get_area_chart_series_list_mut()
                         .add_area_chart_series(obj);
                 }
-                b"c:dLbls" => {
+                "c:dLbls" => {
                     self.data_labels.set_attributes(reader, e);
                 }
                 _ => (),
@@ -117,13 +117,13 @@ impl ScatterChart {
             },
             Event::Empty(ref e) => {
                 match e.name().0 {
-                b"c:scatterStyle" => {
+                "c:scatterStyle" => {
                     self.scatter_style.set_attributes(reader, e);
                 }
-                b"c:varyColors" => {
+                "c:varyColors" => {
                     self.vary_colors.set_attributes(reader, e);
                 }
-                b"c:axId" => {
+                "c:axId" => {
                     let mut obj = AxisId::default();
                     obj.set_attributes(reader, e);
                     self.add_axis_id(obj);
@@ -132,7 +132,7 @@ impl ScatterChart {
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:scatterChart" {
+                if e.name().0 == "c:scatterChart" {
                     return;
                 }
             },

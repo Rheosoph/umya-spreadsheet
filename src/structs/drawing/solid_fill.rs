@@ -71,17 +71,17 @@ impl SolidFill {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:schemeClr" => {
+                "a:schemeClr" => {
                     let mut scheme_color = SchemeColor::default();
                     scheme_color.set_attributes(reader, e, false);
                     self.set_scheme_color(scheme_color);
                 }
-                b"a:srgbClr" => {
+                "a:srgbClr" => {
                     let mut rgb_color_model_hex = RgbColorModelHex::default();
                     rgb_color_model_hex.set_attributes(reader, e, false);
                     self.set_rgb_color_model_hex(rgb_color_model_hex);
                 }
-                b"a:sysClr" => {
+                "a:sysClr" => {
                     let mut obj = SystemColor::default();
                     obj.set_attributes(reader, e, false);
                     self.set_system_color(obj);
@@ -91,17 +91,17 @@ impl SolidFill {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                b"a:schemeClr" => {
+                "a:schemeClr" => {
                     let mut scheme_color = SchemeColor::default();
                     scheme_color.set_attributes(reader, e, true);
                     self.set_scheme_color(scheme_color);
                 }
-                b"a:srgbClr" => {
+                "a:srgbClr" => {
                     let mut rgb_color_model_hex = RgbColorModelHex::default();
                     rgb_color_model_hex.set_attributes(reader, e, true);
                     self.set_rgb_color_model_hex(rgb_color_model_hex);
                 }
-                b"a:sysClr" => {
+                "a:sysClr" => {
                     let mut obj = SystemColor::default();
                     obj.set_attributes(reader, e, true);
                     self.set_system_color(obj);
@@ -110,7 +110,7 @@ impl SolidFill {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:solidFill" {
+                if e.name().into_inner() == "a:solidFill" {
                     return;
                 }
             },

@@ -35,12 +35,12 @@ impl BubbleSize {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"c:numRef" {
+                if e.name().into_inner() == "c:numRef" {
                     self.number_reference.set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:bubbleSize" {
+                if e.name().into_inner() == "c:bubbleSize" {
                     return;
                 }
             },

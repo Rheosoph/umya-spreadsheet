@@ -299,25 +299,25 @@ impl Borders {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"left" => {
+                    "left" => {
                         self.left_border.set_attributes(reader, e, true);
                     }
-                    b"right" => {
+                    "right" => {
                         self.right_border.set_attributes(reader, e, true);
                     }
-                    b"top" => {
+                    "top" => {
                         self.top_border.set_attributes(reader, e, true);
                     }
-                    b"bottom" => {
+                    "bottom" => {
                         self.bottom_border.set_attributes(reader, e, true);
                     }
-                    b"diagonal" => {
+                    "diagonal" => {
                         self.diagonal_border.set_attributes(reader, e, true);
                     }
-                    b"vertical" => {
+                    "vertical" => {
                         self.vertical_border.set_attributes(reader, e, true);
                     }
-                    b"horizontal" => {
+                    "horizontal" => {
                         self.horizontal_border.set_attributes(reader, e, true);
                     }
                     _ => (),
@@ -325,32 +325,32 @@ impl Borders {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"left" => {
+                    "left" => {
                         self.left_border.set_attributes(reader, e, false);
                     }
-                    b"right" => {
+                    "right" => {
                         self.right_border.set_attributes(reader, e, false);
                     }
-                    b"top" => {
+                    "top" => {
                         self.top_border.set_attributes(reader, e, false);
                     }
-                    b"bottom" => {
+                    "bottom" => {
                         self.bottom_border.set_attributes(reader, e, false);
                     }
-                    b"diagonal" => {
+                    "diagonal" => {
                         self.diagonal_border.set_attributes(reader, e, false);
                     }
-                    b"vertical" => {
+                    "vertical" => {
                         self.vertical_border.set_attributes(reader, e, false);
                     }
-                    b"horizontal" => {
+                    "horizontal" => {
                         self.horizontal_border.set_attributes(reader, e, false);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"border" {
+                if e.name().into_inner() == "border" {
                     return
                 }
             },

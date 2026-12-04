@@ -53,7 +53,7 @@ impl ConditionalFormatValueObject {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"cfvo" {
+                if e.name().into_inner() == "cfvo" {
                     return
                 }
             },

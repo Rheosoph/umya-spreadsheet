@@ -90,7 +90,7 @@ impl Pane {
         set_string_from_xml!(self, e, active_pane, "activePane");
         set_string_from_xml!(self, e, state, "state");
 
-        if let Some(v) = get_attribute(e, b"topLeftCell") {
+        if let Some(v) = get_attribute(e, "topLeftCell") {
             self.top_left_cell.set_coordinate(v);
         }
     }

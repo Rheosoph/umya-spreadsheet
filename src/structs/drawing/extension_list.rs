@@ -19,7 +19,7 @@ impl ExtensionList {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:extLst" {
+                if e.name().into_inner() == "a:extLst" {
                     return
                 }
             },

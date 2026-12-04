@@ -66,12 +66,12 @@ impl TextProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                    b"a:p" => {
+                    "a:p" => {
                         let mut paragraph = Paragraph::default();
                         paragraph.set_attributes(reader, e);
                         self.add_paragraph(paragraph);
                     }
-                    b"a:bodyPr" => {
+                    "a:bodyPr" => {
                         let mut body_properties = BodyProperties::default();
                         body_properties.set_attributes(reader, e, false);
                         self.set_body_properties(body_properties);
@@ -80,14 +80,14 @@ impl TextProperties {
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().0 == b"a:bodyPr" {
+                if e.name().0 == "a:bodyPr" {
                     let mut body_properties = BodyProperties::default();
                     body_properties.set_attributes(reader, e, true);
                     self.set_body_properties(body_properties);
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:txPr" {
+                if e.name().0 == "c:txPr" {
                     return;
                 }
             },

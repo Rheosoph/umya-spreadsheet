@@ -237,12 +237,12 @@ impl CellFormat {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner(){
-                    b"alignment" =>{
+                    "alignment" =>{
                         let mut obj = Alignment::default();
                         obj.set_attributes(reader, e);
                         self.set_alignment(obj);
                     },
-                    b"protection" =>{
+                    "protection" =>{
                         let mut obj = Protection::default();
                         obj.set_attributes(reader, e);
                         self.set_protection(obj);
@@ -251,7 +251,7 @@ impl CellFormat {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xf" {
+                if e.name().into_inner() == "xf" {
                     return
                 }
             },

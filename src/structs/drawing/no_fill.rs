@@ -23,7 +23,7 @@ impl NoFill {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:noFill" {
+                if e.name().into_inner() == "a:noFill" {
                     return;
                 }
             },

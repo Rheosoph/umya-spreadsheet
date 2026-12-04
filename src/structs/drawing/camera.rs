@@ -58,14 +58,14 @@ impl Camera {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:rot" {
+                if e.name().into_inner() == "a:rot" {
                     let mut obj = Rotation::default();
                     obj.set_attributes(reader, e);
                     self.rotation = Some(Box::new(obj));
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:camera" {
+                if e.name().into_inner() == "a:camera" {
                     return
                 }
             },

@@ -40,7 +40,7 @@ impl Text {
                 self.set_value(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"t" {
+                if e.name().0 == "t" {
                     return
                 }
             },

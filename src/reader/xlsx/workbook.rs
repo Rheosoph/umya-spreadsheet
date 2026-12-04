@@ -28,21 +28,21 @@ pub(crate) fn read<R: io::Read + io::Seek>(
         reader,
         Event::Empty(ref e) => {
             match e.name().into_inner() {
-                b"workbookView" => {
+                "workbookView" => {
                     let mut obj = WorkbookView::default();
                     obj.set_attributes(&mut reader, e);
                     spreadsheet.set_workbook_view(obj);
                 }
-                b"workbookProtection" => {
+                "workbookProtection" => {
                     let mut obj = WorkbookProtection::default();
                     obj.set_attributes(&mut reader, e);
                     spreadsheet.set_workbook_protection(obj);
                 }
-                b"sheet" => {
-                    let name_value = get_attribute(e, b"name").unwrap();
-                    let sheet_id_value = get_attribute(e, b"sheetId").unwrap();
-                    let r_id_value = get_attribute(e, b"r:id").unwrap();
-                    let state = get_attribute(e, b"state");
+                "sheet" => {
+                    let name_value = get_attribute(e, "name").unwrap();
+                    let sheet_id_value = get_attribute(e, "sheetId").unwrap();
+                    let r_id_value = get_attribute(e, "r:id").unwrap();
+                    let state = get_attribute(e, "state");
                     let mut worksheet = Worksheet::default();
                     worksheet.set_name(escape::unescape(&name_value).unwrap());
                     worksheet.set_sheet_id(sheet_id_value);
@@ -52,16 +52,16 @@ pub(crate) fn read<R: io::Read + io::Seek>(
                     }
                     spreadsheet.add_sheet(worksheet);
                 }
-                b"pivotCache" => {
-                    let cache_id = get_attribute(e, b"cacheId").unwrap();
-                    let r_id = get_attribute(e, b"r:id").unwrap();
+                "pivotCache" => {
+                    let cache_id = get_attribute(e, "cacheId").unwrap();
+                    let r_id = get_attribute(e, "r:id").unwrap();
                     spreadsheet.add_pivot_caches((r_id, cache_id, String::new()));
                 }
                 _ => (),
             }
         },
         Event::Start(ref e) => {
-            if e.name().into_inner() == b"definedName" {
+            if e.name().into_inner() == "definedName" {
                 let mut obj = DefinedName::default();
                 obj.set_attributes(&mut reader, e);
                 defined_names.push(obj);

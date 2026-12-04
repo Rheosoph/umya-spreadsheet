@@ -66,17 +66,17 @@ impl ChartText {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"c:rich" => {
+                    "c:rich" => {
                         let mut obj = RichText::default();
                         obj.set_attributes(reader, e);
                         self.set_rich_text(obj);
                     }
-                    b"c:strRef" => {
+                    "c:strRef" => {
                         let mut obj = StringReference::default();
                         obj.set_attributes(reader, e);
                         self.set_string_reference(obj);
                     }
-                    b"c:v" => {
+                    "c:v" => {
                         let mut obj = NumericValue::default();
                         obj.set_attributes(reader, e);
                         self.set_numeric_value(obj);
@@ -85,7 +85,7 @@ impl ChartText {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:tx" {
+                if e.name().into_inner() == "c:tx" {
                     return;
                 }
             },

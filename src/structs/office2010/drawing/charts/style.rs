@@ -49,12 +49,12 @@ impl Style {
             xml_read_loop!(
                 reader,
                 Event::Empty(ref e) => {
-                    if e.name().into_inner() == b"c:style" {
-                        self.val.set_value_string(get_attribute(e, b"val").unwrap());
+                    if e.name().into_inner() == "c:style" {
+                        self.val.set_value_string(get_attribute(e, "val").unwrap());
                     }
                 },
                 Event::End(ref e) => {
-                    if e.name().into_inner() == b"mc:AlternateContent" {
+                    if e.name().into_inner() == "mc:AlternateContent" {
                         return
                     }
                 },

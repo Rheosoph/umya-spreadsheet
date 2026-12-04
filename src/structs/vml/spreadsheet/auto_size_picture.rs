@@ -40,7 +40,7 @@ impl AutoSizePicture {
                 self.value.set_value_string(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"x:AutoPict" {
+                if e.name().0 == "x:AutoPict" {
                     return
                 }
             },

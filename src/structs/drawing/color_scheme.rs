@@ -246,47 +246,47 @@ impl ColorScheme {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:accent1" => {
+                    "a:accent1" => {
                         self.accent1.set_attributes(reader, e);
                     }
-                    b"a:accent2" => {
+                    "a:accent2" => {
                         self.accent2.set_attributes(reader, e);
                     }
-                    b"a:accent3" => {
+                    "a:accent3" => {
                         self.accent3.set_attributes(reader, e);
                     }
-                    b"a:accent4" => {
+                    "a:accent4" => {
                         self.accent4.set_attributes(reader, e);
                     }
-                    b"a:accent5" => {
+                    "a:accent5" => {
                         self.accent5.set_attributes(reader, e);
                     }
-                    b"a:accent6" => {
+                    "a:accent6" => {
                         self.accent6.set_attributes(reader, e);
                     }
-                    b"a:dk1" => {
+                    "a:dk1" => {
                         self.dk1.set_attributes(reader, e);
                     }
-                    b"a:dk2" => {
+                    "a:dk2" => {
                         self.dk2.set_attributes(reader, e);
                     }
-                    b"a:folHlink" => {
+                    "a:folHlink" => {
                         self.fol_hlink.set_attributes(reader, e);
                     }
-                    b"a:hlink" => {
+                    "a:hlink" => {
                         self.hlink.set_attributes(reader, e);
                     }
-                    b"a:lt1" => {
+                    "a:lt1" => {
                         self.lt1.set_attributes(reader, e);
                     }
-                    b"a:lt2" => {
+                    "a:lt2" => {
                         self.lt2.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:clrScheme" {
+                if e.name().into_inner() == "a:clrScheme" {
                     return
                 }
             },

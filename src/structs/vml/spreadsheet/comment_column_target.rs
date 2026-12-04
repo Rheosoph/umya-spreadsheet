@@ -37,7 +37,7 @@ impl CommentColumnTarget {
                 self.value.set_value_string(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"x:Column" {
+                if e.name().0 == "x:Column" {
                     return
                 }
             },

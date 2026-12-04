@@ -49,23 +49,20 @@ impl TextBox {
         set_string_from_xml!(self, e, style, "style");
 
         let mut buf = Vec::new();
+        let mut stash = None;
         let mut inner_text = String::new();
         reader.config_mut().check_end_names = false;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Empty(ref e)) => {
-                    let mut tag = std::str::from_utf8(e.name().into_inner())
-                        .unwrap()
-                        .to_string();
+                    let mut tag = e.name().into_inner().to_string();
                     let mut attrs = vec![];
                     e.attributes().for_each(|a| {
                         if let Ok(attribute) = a {
-                            if let (Ok(key), Ok(value)) = (
-                                std::str::from_utf8(attribute.key.into_inner()),
-                                std::str::from_utf8(attribute.value.as_ref()),
-                            ) {
-                                attrs.push((key.to_owned(), value.to_owned()));
-                            }
+                            attrs.push((
+                                attribute.key.into_inner().to_owned(),
+                                attribute.value.to_string(),
+                            ));
                         }
                     });
                     for (key, value) in &attrs {
@@ -74,18 +71,14 @@ impl TextBox {
                     inner_text = format!("{}<{}/>", inner_text, tag);
                 }
                 Ok(Event::Start(ref e)) => {
-                    let mut tag = std::str::from_utf8(e.name().into_inner())
-                        .unwrap()
-                        .to_string();
+                    let mut tag = e.name().into_inner().to_string();
                     let mut attrs = vec![];
                     e.attributes().for_each(|a| {
                         if let Ok(attribute) = a {
-                            if let (Ok(key), Ok(value)) = (
-                                std::str::from_utf8(attribute.key.into_inner()),
-                                std::str::from_utf8(attribute.value.as_ref()),
-                            ) {
-                                attrs.push((key.to_owned(), value.to_owned()));
-                            }
+                            attrs.push((
+                                attribute.key.into_inner().to_owned(),
+                                attribute.value.to_string(),
+                            ));
                         }
                     });
                     for (key, value) in &attrs {
@@ -98,10 +91,10 @@ impl TextBox {
                     inner_text = format!("{}{}", inner_text, s);
                 }
                 Ok(Event::End(ref e)) => {
-                    if e.name().into_inner() == b"v:textbox" {
+                    if e.name().into_inner() == "v:textbox" {
                         break;
                     }
-                    let s = std::str::from_utf8(e.name().into_inner()).unwrap();
+                    let s = e.name().into_inner();
                     inner_text = format!("{}</{}>", inner_text, s);
                 }
                 Ok(Event::Eof) => break,

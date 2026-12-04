@@ -70,12 +70,12 @@ impl Shape3DType {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:bevelT" => {
+                    "a:bevelT" => {
                         let mut obj = BevelTop::default();
                         obj.set_attributes(reader, e);
                         self.set_bevel_top(obj);
                     }
-                    b"a:bevelB" => {
+                    "a:bevelB" => {
                         let mut obj = BevelBottom::default();
                         obj.set_attributes(reader, e);
                         self.set_bevel_bottom(obj);
@@ -84,7 +84,7 @@ impl Shape3DType {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:sp3d" {
+                if e.name().into_inner() == "a:sp3d" {
                     return
                 }
             },

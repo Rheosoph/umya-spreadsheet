@@ -112,11 +112,11 @@ impl CustomDocumentProperty {
             },
             Event::End(ref e) => {
                 match e.name().into_inner(){
-                    b"vt:lpwstr" =>{self.set_value_string(&value);}
-                    b"vt:filetime" =>{self.set_value_date_manual(&value);}
-                    b"vt:i4"=> {self.set_value_number(value.parse::<i32>().unwrap());}
-                    b"vt:bool"=> {self.set_value_bool(matches!(value.as_str(), "true" | "1"));}
-                    b"property"=> {return}
+                    "vt:lpwstr" =>{self.set_value_string(&value);}
+                    "vt:filetime" =>{self.set_value_date_manual(&value);}
+                    "vt:i4"=> {self.set_value_number(value.parse::<i32>().unwrap());}
+                    "vt:bool"=> {self.set_value_bool(matches!(value.as_str(), "true" | "1"));}
+                    "property"=> {return}
                     _=>{}
                 }
             },

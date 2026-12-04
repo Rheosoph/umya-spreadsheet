@@ -40,7 +40,7 @@ impl StyleMatrixReferenceType {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        self.set_index(get_attribute(e, b"idx").unwrap());
+        self.set_index(get_attribute(e, "idx").unwrap());
 
         if empty_flag {
             return;
@@ -49,14 +49,14 @@ impl StyleMatrixReferenceType {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:schemeClr" {
+                if e.name().into_inner() == "a:schemeClr" {
                     let mut scheme_color = SchemeColor::default();
                     scheme_color.set_attributes(reader, e, false);
                     self.set_scheme_color(scheme_color);
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:schemeClr" {
+                if e.name().into_inner() == "a:schemeClr" {
                     let mut scheme_color = SchemeColor::default();
                     scheme_color.set_attributes(reader, e, true);
                     self.set_scheme_color(scheme_color);
@@ -64,16 +64,16 @@ impl StyleMatrixReferenceType {
             },
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"a:lnRef" => {
+                    "a:lnRef" => {
                         return;
                     }
-                    b"a:fillRef" => {
+                    "a:fillRef" => {
                         return;
                     }
-                    b"a:effectRef" => {
+                    "a:effectRef" => {
                         return;
                     }
-                    b"a:fontRef" => {
+                    "a:fontRef" => {
                         return;
                     }
                     _ => (),

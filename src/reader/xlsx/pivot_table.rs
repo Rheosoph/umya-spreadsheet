@@ -20,7 +20,7 @@ pub(crate) fn read(
     loop {
         match reader.read_event_into(&mut buf) {
             Ok(Event::Start(ref e)) => match e.name().into_inner() {
-                b"pivotTableDefinition" => {
+                "pivotTableDefinition" => {
                     let mut obj = PivotTableDefinition::default();
                     obj.set_attributes(&mut reader, e);
                     pivot_table.set_pivot_table_definition(obj);
@@ -28,7 +28,7 @@ pub(crate) fn read(
                 _ => (),
             },
             Ok(Event::End(ref e)) => match e.name().into_inner() {
-                b"pivotTableDefinition" => {
+                "pivotTableDefinition" => {
                     break;
                 }
                 _ => (),

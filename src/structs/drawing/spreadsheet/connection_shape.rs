@@ -97,21 +97,21 @@ impl ConnectionShape {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:nvCxnSpPr" => {
+                    "xdr:nvCxnSpPr" => {
                         self.non_visual_connection_shape_properties
                             .set_attributes(reader, e);
                         }
-                    b"xdr:spPr" => {
+                    "xdr:spPr" => {
                         self.shape_properties.set_attributes(reader, e, drawing_relationships);
                     }
-                    b"xdr:style" => {
+                    "xdr:style" => {
                         self.shape_style.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:cxnSp" {
+                if e.name().into_inner() == "xdr:cxnSp" {
                     return;
                 }
             },

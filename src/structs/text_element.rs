@@ -94,12 +94,12 @@ impl TextElement {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"t" => {
+                    "t" => {
                         let mut obj = Text::default();
                         obj.set_attributes(reader, e);
                         self.text = obj;
                     }
-                    b"rPr" => {
+                    "rPr" => {
                         let mut obj = Font::default();
                         obj.set_attributes(reader, e);
                         self.set_run_properties(obj);
@@ -108,7 +108,7 @@ impl TextElement {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"r" {
+                if e.name().into_inner() == "r" {
                     return
                 }
             },

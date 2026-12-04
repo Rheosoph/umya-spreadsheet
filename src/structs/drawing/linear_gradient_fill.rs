@@ -54,7 +54,7 @@ impl LinearGradientFill {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:lin" {
+                if e.name().into_inner() == "a:lin" {
                     return;
                 }
             },

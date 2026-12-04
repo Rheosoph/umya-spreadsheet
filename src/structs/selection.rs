@@ -67,13 +67,13 @@ impl Selection {
     ) {
         set_string_from_xml!(self, e, pane, "pane");
 
-        if let Some(v) = get_attribute(e, b"activeCell") {
+        if let Some(v) = get_attribute(e, "activeCell") {
             let mut obj = Coordinate::default();
             obj.set_coordinate(v);
             self.set_active_cell(obj);
         }
 
-        if let Some(v) = get_attribute(e, b"sqref") {
+        if let Some(v) = get_attribute(e, "sqref") {
             self.sequence_of_references.set_sqref(v);
         }
     }

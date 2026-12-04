@@ -65,22 +65,22 @@ impl ShapeStyle {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:lnRef" => {
+                    "a:lnRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, false);
                         self.set_line_reference(style_matrix_reference_type);
                     }
-                    b"a:fillRef" => {
+                    "a:fillRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, false);
                         self.set_fill_reference(style_matrix_reference_type);
                     }
-                    b"a:effectRef" => {
+                    "a:effectRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, false);
                         self.set_effect_reference(style_matrix_reference_type);
                     }
-                    b"a:fontRef" => {
+                    "a:fontRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, false);
                         self.set_font_reference(style_matrix_reference_type);
@@ -90,22 +90,22 @@ impl ShapeStyle {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:lnRef" => {
+                    "a:lnRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, true);
                         self.set_line_reference(style_matrix_reference_type);
                     }
-                    b"a:fillRef" => {
+                    "a:fillRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, true);
                         self.set_fill_reference(style_matrix_reference_type);
                     }
-                    b"a:effectRef" => {
+                    "a:effectRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, true);
                         self.set_effect_reference(style_matrix_reference_type);
                     }
-                    b"a:fontRef" => {
+                    "a:fontRef" => {
                         let mut style_matrix_reference_type = StyleMatrixReferenceType::default();
                         style_matrix_reference_type.set_attributes(reader, e, true);
                         self.set_font_reference(style_matrix_reference_type);
@@ -114,7 +114,7 @@ impl ShapeStyle {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:style" {
+                if e.name().into_inner() == "xdr:style" {
                     return;
                 }
             },

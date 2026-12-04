@@ -61,17 +61,17 @@ impl HeaderFooter {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"oddHeader" => {
+                "oddHeader" => {
                     self.odd_header.set_attributes(reader, e);
                 }
-                b"oddFooter" => {
+                "oddFooter" => {
                     self.odd_footer.set_attributes(reader, e);
                 }
                 _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"headerFooter" {
+                if e.name().into_inner() == "headerFooter" {
                     return
                 }
             },

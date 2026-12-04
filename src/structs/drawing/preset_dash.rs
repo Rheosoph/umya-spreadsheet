@@ -31,7 +31,7 @@ impl PresetDash {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        self.val.set_value_string(get_attribute(e, b"val").unwrap());
+        self.val.set_value_string(get_attribute(e, "val").unwrap());
 
         if empty_flag {
             return;
@@ -40,7 +40,7 @@ impl PresetDash {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:prstDash" {
+                if e.name().into_inner() == "a:prstDash" {
                     return;
                 }
             },

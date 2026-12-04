@@ -27,7 +27,7 @@ impl Style {
         _reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.val.set_value_string(get_attribute(e, b"val").unwrap());
+        self.val.set_value_string(get_attribute(e, "val").unwrap());
     }
 
     pub(crate) fn _write_to(&self, writer: &mut Writer<Cursor<Vec<u8>>>) {

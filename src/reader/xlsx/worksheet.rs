@@ -33,10 +33,10 @@ pub(crate) fn read(
     xml_read_loop!(
         reader,
         Event::Start(ref e) => match e.name().into_inner() {
-            b"sheetPr" => {
+            "sheetPr" => {
                 for a in e.attributes().with_checks(false) {
                     match a {
-                        Ok(ref attr) if attr.key.0 == b"codeName" => {
+                        Ok(ref attr) if attr.key.0 == "codeName" => {
                             worksheet.set_code_name(get_attribute_value(attr)?);
                         }
                         Ok(_) => {}
@@ -44,20 +44,20 @@ pub(crate) fn read(
                     }
                 }
             }
-            b"sheetViews" => {
+            "sheetViews" => {
                 worksheet
                     .get_sheet_views_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"sheetFormatPr" => {
+            "sheetFormatPr" => {
                 worksheet
                     .get_sheet_format_properties_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"selection" => {
+            "selection" => {
                 for a in e.attributes().with_checks(false) {
                     match a {
-                        Ok(ref attr) if attr.key.0 == b"activeCell" => {
+                        Ok(ref attr) if attr.key.0 == "activeCell" => {
                             worksheet.set_active_cell(get_attribute_value(attr)?);
                         }
                         Ok(_) => {}
@@ -65,7 +65,7 @@ pub(crate) fn read(
                     }
                 }
             }
-            b"row" => {
+            "row" => {
                 let mut obj = Row::default();
                 obj.set_attributes(
                     &mut reader,
@@ -78,35 +78,35 @@ pub(crate) fn read(
                 );
                 worksheet.set_row_dimension(obj);
             }
-            b"autoFilter" => {
-                worksheet.set_auto_filter(get_attribute(e, b"ref").unwrap());
+            "autoFilter" => {
+                worksheet.set_auto_filter(get_attribute(e, "ref").unwrap());
             }
-            b"cols" => {
+            "cols" => {
                 let mut obj = Columns::default();
                 obj.set_attributes(&mut reader, e, stylesheet);
                 worksheet.set_column_dimensions_crate(obj);
             }
-            b"mergeCells" => {
+            "mergeCells" => {
                 worksheet
                     .get_merge_cells_crate_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"conditionalFormatting" => {
+            "conditionalFormatting" => {
                 let mut obj = ConditionalFormatting::default();
                 obj.set_attributes(&mut reader, e, stylesheet.get_differential_formats());
                 worksheet.add_conditional_formatting_collection(obj);
             }
-            b"dataValidations" => {
+            "dataValidations" => {
                 let mut obj = DataValidations::default();
                 obj.set_attributes(&mut reader, e);
                 worksheet.set_data_validations(obj);
             }
-            b"x14:dataValidations" => {
+            "x14:dataValidations" => {
                 let mut obj = DataValidations2010::default();
                 obj.set_attributes(&mut reader, e);
                 worksheet.set_data_validations_2010(obj);
             }
-            b"oleObjects" => {
+            "oleObjects" => {
                 let mut obj = OleObjects::default();
                 obj.set_attributes(
                     &mut reader,
@@ -115,17 +115,17 @@ pub(crate) fn read(
                 );
                 worksheet.set_ole_objects(obj);
             }
-            b"headerFooter" => {
+            "headerFooter" => {
                 worksheet
                     .get_header_footer_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"rowBreaks" => {
+            "rowBreaks" => {
                 worksheet
                     .get_row_breaks_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"colBreaks" => {
+            "colBreaks" => {
                 worksheet
                     .get_column_breaks_mut()
                     .set_attributes(&mut reader, e);
@@ -133,10 +133,10 @@ pub(crate) fn read(
             _ => (),
         },
         Event::Empty(ref e) => match e.name().into_inner() {
-            b"sheetPr" => {
+            "sheetPr" => {
                 for a in e.attributes().with_checks(false) {
                     match a {
-                        Ok(ref attr) if attr.key.0 == b"codeName" => {
+                        Ok(ref attr) if attr.key.0 == "codeName" => {
                             worksheet.set_code_name(get_attribute_value(attr)?);
                         }
                         Ok(_) => {}
@@ -144,20 +144,20 @@ pub(crate) fn read(
                     }
                 }
             }
-            b"tabColor" => {
+            "tabColor" => {
                 worksheet
                     .get_tab_color_mut()
                     .set_attributes(&mut reader, e, true);
             }
-            b"sheetFormatPr" => {
+            "sheetFormatPr" => {
                 worksheet
                     .get_sheet_format_properties_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"selection" => {
+            "selection" => {
                 for a in e.attributes().with_checks(false) {
                     match a {
-                        Ok(ref attr) if attr.key.0 == b"activeCell" => {
+                        Ok(ref attr) if attr.key.0 == "activeCell" => {
                             worksheet.set_active_cell(get_attribute_value(attr)?);
                         }
                         Ok(_) => {}
@@ -165,7 +165,7 @@ pub(crate) fn read(
                     }
                 }
             }
-            b"row" => {
+            "row" => {
                 let mut obj = Row::default();
                 obj.set_attributes(
                     &mut reader,
@@ -178,31 +178,31 @@ pub(crate) fn read(
                 );
                 worksheet.set_row_dimension(obj);
             }
-            b"autoFilter" => {
-                worksheet.set_auto_filter(get_attribute(e, b"ref").unwrap());
+            "autoFilter" => {
+                worksheet.set_auto_filter(get_attribute(e, "ref").unwrap());
             }
-            b"pageMargins" => {
+            "pageMargins" => {
                 worksheet
                     .get_page_margins_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"hyperlink" => {
+            "hyperlink" => {
                 let (coor, hyperlink) = get_hyperlink(e, raw_data_of_worksheet.get_worksheet_relationships());
                 worksheet.get_cell_mut(coor).set_hyperlink(hyperlink);
             }
-            b"printOptions" => {
+            "printOptions" => {
                 worksheet
                     .get_print_options_mut()
                     .set_attributes(&mut reader, e);
             }
-            b"pageSetup" => {
+            "pageSetup" => {
                 worksheet.get_page_setup_mut().set_attributes(
                     &mut reader,
                     e,
                     raw_data_of_worksheet.get_worksheet_relationships(),
                 );
             }
-            b"sheetProtection" => {
+            "sheetProtection" => {
                 let mut obj = SheetProtection::default();
                 obj.set_attributes(
                     &mut reader,
@@ -232,7 +232,7 @@ pub(crate) fn read_lite(
     xml_read_loop!(
         reader,
         Event::Start(ref e) => {
-            if e.name().into_inner() == b"row" {
+            if e.name().into_inner() == "row" {
                 let mut obj = Row::default();
                 obj.set_attributes(
                     &mut reader,
@@ -246,7 +246,7 @@ pub(crate) fn read_lite(
             }
         },
         Event::Empty(ref e) => {
-            if e.name().into_inner() == b"row" {
+            if e.name().into_inner() == "row" {
                 let mut obj = Row::default();
                 obj.set_attributes(
                     &mut reader,
@@ -272,12 +272,12 @@ fn get_hyperlink(
     let mut hyperlink = Hyperlink::default();
     let mut rid = String::new();
 
-    let coordition = get_attribute(e, b"ref").unwrap_or_default();
-    if let Some(v) = get_attribute(e, b"location") {
+    let coordition = get_attribute(e, "ref").unwrap_or_default();
+    if let Some(v) = get_attribute(e, "location") {
         hyperlink.set_url(v);
         hyperlink.set_location(true);
     }
-    if let Some(v) = get_attribute(e, b"r:id") {
+    if let Some(v) = get_attribute(e, "r:id") {
         let relationship = raw_relationships.unwrap().get_relationship_by_rid(&v);
         hyperlink.set_url(relationship.get_target());
     }

@@ -172,31 +172,31 @@ impl DataValidation {
         e: &BytesStart,
         empty_flg: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"type") {
+        if let Some(v) = get_attribute(e, "type") {
             self.r#type.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"operator") {
+        if let Some(v) = get_attribute(e, "operator") {
             self.operator.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"allowBlank") {
+        if let Some(v) = get_attribute(e, "allowBlank") {
             self.allow_blank.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"showInputMessage") {
+        if let Some(v) = get_attribute(e, "showInputMessage") {
             self.show_input_message.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"showErrorMessage") {
+        if let Some(v) = get_attribute(e, "showErrorMessage") {
             self.show_error_message.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"promptTitle") {
+        if let Some(v) = get_attribute(e, "promptTitle") {
             self.prompt_title.set_value_string(v);
         }
 
-        if let Some(v) = get_attribute(e, b"prompt") {
+        if let Some(v) = get_attribute(e, "prompt") {
             self.prompt.set_value_string(v);
         }
 
@@ -208,17 +208,17 @@ impl DataValidation {
         loop {
             match reader.read_event_into(&mut buf) {
                 Ok(Event::Start(ref e)) => match e.name().into_inner() {
-                    b"x14:formula1" => {
+                    "x14:formula1" => {
                         let mut obj = DataValidationForumla1::default();
                         obj.set_attributes(reader, e);
                         self.formula1 = Some(Box::new(obj));
                     }
-                    b"x14:formula2" => {
+                    "x14:formula2" => {
                         let mut obj = DataValidationForumla2::default();
                         obj.set_attributes(reader, e);
                         self.formula2 = Some(Box::new(obj));
                     }
-                    b"xm:sqref" => {
+                    "xm:sqref" => {
                         let mut obj = ReferenceSequence::default();
                         obj.set_attributes(reader, e);
                         self.reference_sequence = obj;
@@ -226,7 +226,7 @@ impl DataValidation {
                     _ => (),
                 },
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"x14:dataValidation" => return,
+                    "x14:dataValidation" => return,
                     _ => (),
                 },
                 Ok(Event::Eof) => {

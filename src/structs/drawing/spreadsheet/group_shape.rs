@@ -93,18 +93,18 @@ impl GroupShape {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:nvGrpSpPr" => {
+                    "xdr:nvGrpSpPr" => {
                         self.non_visual_group_shape_properties.set_attributes(reader, e);
                     }
-                    b"xdr:grpSpPr" => {
+                    "xdr:grpSpPr" => {
                         self.group_shape_properties.set_attributes(reader, e);
                     }
-                    b"xdr:pic" => {
+                    "xdr:pic" => {
                         let mut obj = Picture::default();
                         obj.set_attributes(reader, e, drawing_relationships);
                         self.add_picture_collection(obj);
                     }
-                    b"xdr:sp" => {
+                    "xdr:sp" => {
                         let mut obj = Shape::default();
                         obj.set_attributes(reader, e, drawing_relationships);
                         self.add_shape_collection(obj);
@@ -113,7 +113,7 @@ impl GroupShape {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:grpSp" {
+                if e.name().into_inner() == "xdr:grpSp" {
                     return;
                 }
             },

@@ -42,21 +42,21 @@ impl RowItems {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"i" {
+                if e.name().into_inner() == "i" {
                     let mut obj = RowItem::default();
                     obj.set_attributes(reader, e, true);
                     self.add_list_mut(obj);
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"i" {
+                if e.name().into_inner() == "i" {
                     let mut obj = RowItem::default();
                     obj.set_attributes(reader, e, false);
                     self.add_list_mut(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"rowItems" {
+                if e.name().into_inner() == "rowItems" {
                     return
                 }
             },

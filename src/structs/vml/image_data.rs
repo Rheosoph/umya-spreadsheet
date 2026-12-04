@@ -46,7 +46,7 @@ impl ImageData {
         e: &BytesStart,
         drawing_relationships: Option<&RawRelationships>,
     ) {
-        if let Some(relid) = get_attribute(e, b"o:relid") {
+        if let Some(relid) = get_attribute(e, "o:relid") {
             if let Some(rel) = drawing_relationships {
                 let relationship = rel.get_relationship_by_rid(&relid);
                 let mut obj = MediaObject::default();

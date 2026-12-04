@@ -145,13 +145,13 @@ impl Row {
         set_string_from_xml!(self, e, custom_height, "customHeight");
         set_string_from_xml!(self, e, hidden, "hidden");
 
-        if let Some(v) = get_attribute(e, b"x14ac:dyDescent") {
+        if let Some(v) = get_attribute(e, "x14ac:dyDescent") {
             if !v.is_empty() {
                 self.descent.set_value_string(v);
             }
         }
 
-        if let Some(v) = get_attribute(e, b"s") {
+        if let Some(v) = get_attribute(e, "s") {
             let style = stylesheet.get_style(v.parse::<usize>().unwrap());
             self.set_style(style);
         }
@@ -163,21 +163,21 @@ impl Row {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"c" {
+                if e.name().into_inner() == "c" {
                     let mut obj = Cell::default();
                     obj.set_attributes(reader, e, shared_string_table, stylesheet, true, formula_shared_list);
                     cells.set_fast(obj);
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"c" {
+                if e.name().into_inner() == "c" {
                     let mut obj = Cell::default();
                     obj.set_attributes(reader, e, shared_string_table, stylesheet, false, formula_shared_list);
                     cells.set_fast(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"row" {
+                if e.name().into_inner() == "row" {
                     return
                 }
             },

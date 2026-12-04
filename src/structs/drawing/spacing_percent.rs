@@ -29,7 +29,7 @@ impl SpacingPercent {
         _reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.val.set_value_string(get_attribute(e, b"val").unwrap());
+        self.val.set_value_string(get_attribute(e, "val").unwrap());
     }
 
     #[inline]

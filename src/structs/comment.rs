@@ -193,10 +193,10 @@ impl Comment {
         e: &BytesStart,
         authors: &[String],
     ) {
-        let coordinate = get_attribute(e, b"ref").unwrap();
+        let coordinate = get_attribute(e, "ref").unwrap();
         self.get_coordinate_mut().set_coordinate(coordinate);
 
-        let author_id = get_attribute(e, b"authorId")
+        let author_id = get_attribute(e, "authorId")
             .unwrap()
             .parse::<usize>()
             .unwrap();
@@ -208,12 +208,12 @@ impl Comment {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"text" {
+                if e.name().into_inner() == "text" {
                     self.get_text_mut().set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"comment" {
+                if e.name().into_inner() == "comment" {
                     return
                 }
             },

@@ -153,22 +153,22 @@ impl DifferentialFormat {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"font" => {
+                    "font" => {
                         let mut obj = Font::default();
                         obj.set_attributes(reader, e);
                         self.set_font(obj);
                     }
-                    b"fill" => {
+                    "fill" => {
                         let mut obj = Fill::default();
                         obj.set_attributes(reader, e);
                         self.set_fill(obj);
                     }
-                    b"border" => {
+                    "border" => {
                         let mut obj = Borders::default();
                         obj.set_attributes(reader, e);
                         self.set_borders(obj);
                     }
-                    b"alignment" => {
+                    "alignment" => {
                         let mut obj = Alignment::default();
                         obj.set_attributes(reader, e);
                         self.set_alignment(obj);
@@ -177,7 +177,7 @@ impl DifferentialFormat {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"dxf" {
+                if e.name().into_inner() == "dxf" {
                     return
                 }
             },

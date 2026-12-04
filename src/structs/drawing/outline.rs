@@ -228,15 +228,15 @@ impl Outline {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"w") {
+        if let Some(v) = get_attribute(e, "w") {
             self.set_width(v.parse::<u32>().unwrap());
         }
 
-        if let Some(v) = get_attribute(e, b"cap") {
+        if let Some(v) = get_attribute(e, "cap") {
             self.set_cap_type(v);
         }
 
-        if let Some(v) = get_attribute(e, b"cmpd") {
+        if let Some(v) = get_attribute(e, "cmpd") {
             self.set_compound_line_type(v);
         }
 
@@ -246,47 +246,47 @@ impl Outline {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:solidFill" => {
+                    "a:solidFill" => {
                         let mut solid_fill = SolidFill::default();
                         solid_fill.set_attributes(reader, e);
                         self.set_solid_fill(solid_fill);
                     }
-                    b"a:gradFill" => {
+                    "a:gradFill" => {
                         let mut obj = GradientFill::default();
                         obj.set_attributes(reader, e);
                         self.set_gradient_fill(obj);
                     }
-                    b"a:tailEnd" => {
+                    "a:tailEnd" => {
                         let mut obj = TailEnd::default();
                         obj.set_attributes(reader, e, false);
                         self.set_tail_end(obj);
                     }
-                    b"a:noFill" => {
+                    "a:noFill" => {
                         let mut obj = NoFill::default();
                         obj.set_attributes(reader, e, false);
                         self.set_no_fill(obj);
                     }
-                    b"a:bevel" => {
+                    "a:bevel" => {
                         let mut obj = Bevel::default();
                         obj.set_attributes(reader, e, false);
                         self.set_bevel(obj);
                     }
-                    b"a:miter" => {
+                    "a:miter" => {
                         let mut obj = Miter::default();
                         obj.set_attributes(reader, e, false);
                         self.set_miter(obj);
                     }
-                    b"a:prstDash" => {
+                    "a:prstDash" => {
                         let mut obj = PresetDash::default();
                         obj.set_attributes(reader, e, false);
                         self.set_preset_dash(obj);
                     }
-                    b"a:round" => {
+                    "a:round" => {
                         let mut obj = Round::default();
                         obj.set_attributes(reader, e, false);
                         self.set_round(obj);
                     }
-                    b"a:sysClr" => {
+                    "a:sysClr" => {
                         let mut obj = SystemColor::default();
                         obj.set_attributes(reader, e, false);
                         self.set_system_color(obj);
@@ -296,37 +296,37 @@ impl Outline {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:tailEnd" => {
+                    "a:tailEnd" => {
                         let mut obj = TailEnd::default();
                         obj.set_attributes(reader, e, true);
                         self.set_tail_end(obj);
                     }
-                    b"a:noFill" => {
+                    "a:noFill" => {
                         let mut obj = NoFill::default();
                         obj.set_attributes(reader, e, true);
                         self.set_no_fill(obj);
                     }
-                    b"a:bevel" => {
+                    "a:bevel" => {
                         let mut obj = Bevel::default();
                         obj.set_attributes(reader, e, true);
                         self.set_bevel(obj);
                     }
-                    b"a:miter" => {
+                    "a:miter" => {
                         let mut obj = Miter::default();
                         obj.set_attributes(reader, e, true);
                         self.set_miter(obj);
                     }
-                    b"a:prstDash" => {
+                    "a:prstDash" => {
                         let mut obj = PresetDash::default();
                         obj.set_attributes(reader, e, true);
                         self.set_preset_dash(obj);
                     }
-                    b"a:round" => {
+                    "a:round" => {
                         let mut obj = Round::default();
                         obj.set_attributes(reader, e, true);
                         self.set_round(obj);
                     }
-                    b"a:sysClr" => {
+                    "a:sysClr" => {
                         let mut obj = SystemColor::default();
                         obj.set_attributes(reader, e, true);
                         self.set_system_color(obj);
@@ -335,7 +335,7 @@ impl Outline {
                 }
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"a:ln" {
+                if  e.name().into_inner() == "a:ln" {
                     return;
                 }
             },

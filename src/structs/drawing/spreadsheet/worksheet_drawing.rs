@@ -254,10 +254,10 @@ impl WorksheetDrawing {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"mc:AlternateContent" => {
+                    "mc:AlternateContent" => {
                         is_alternate_content = true;
                     }
-                    b"xdr:oneCellAnchor" => {
+                    "xdr:oneCellAnchor" => {
                         if is_alternate_content {
                             continue;
                         }
@@ -271,7 +271,7 @@ impl WorksheetDrawing {
                             self.add_one_cell_anchor_collection(obj);
                         }
                     }
-                    b"xdr:twoCellAnchor" => {
+                    "xdr:twoCellAnchor" => {
                         let os = ole_objects.get_ole_object_mut();
                         if is_alternate_content && !os.is_empty() {
                             os[ole_index]
@@ -307,10 +307,10 @@ impl WorksheetDrawing {
 
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"mc:AlternateContent" => {
+                    "mc:AlternateContent" => {
                         is_alternate_content = false;
                     }
-                    b"xdr:wsDr" => return,
+                    "xdr:wsDr" => return,
                     _ => (),
                 }
             },

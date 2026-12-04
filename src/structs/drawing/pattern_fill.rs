@@ -75,7 +75,7 @@ impl PatternFill {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"prst") {
+        if let Some(v) = get_attribute(e, "prst") {
             self.set_preset(v);
         }
 
@@ -83,17 +83,17 @@ impl PatternFill {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:fgClr" => {
+                    "a:fgClr" => {
                         self.foreground_color.set_attributes(reader, e);
                     },
-                    b"a:bgClr" => {
+                    "a:bgClr" => {
                         self.background_color.set_attributes(reader, e);
                     },
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:pattFill" {
+                if e.name().into_inner() == "a:pattFill" {
                     return
                 }
             },

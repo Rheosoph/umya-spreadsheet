@@ -173,7 +173,7 @@ impl SchemeColor {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        self.val.set_value_string(get_attribute(e, b"val").unwrap());
+        self.val.set_value_string(get_attribute(e, "val").unwrap());
 
         if empty_flag {
             return;
@@ -183,42 +183,42 @@ impl SchemeColor {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:lum" => {
+                    "a:lum" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.luminance = Some(obj);
                     }
-                    b"a:lumMod" => {
+                    "a:lumMod" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.luminance_modulation = Some(obj);
                     }
-                    b"a:lumOff" => {
+                    "a:lumOff" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.luminance_offset = Some(obj);
                     }
-                    b"a:sat" => {
+                    "a:sat" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.saturation = Some(obj);
                     }
-                    b"a:satMod" => {
+                    "a:satMod" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.saturation_modulation = Some(obj);
                     }
-                    b"a:shade" => {
+                    "a:shade" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.shade = Some(obj);
                     }
-                    b"a:alpha" => {
+                    "a:alpha" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.alpha = Some(obj);
                     }
-                    b"a:tint" => {
+                    "a:tint" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, true);
                         self.tint = Some(obj);
@@ -228,42 +228,42 @@ impl SchemeColor {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:lum" => {
+                    "a:lum" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.luminance = Some(obj);
                     }
-                    b"a:lumMod" => {
+                    "a:lumMod" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.luminance_modulation = Some(obj);
                     }
-                    b"a:lumOff" => {
+                    "a:lumOff" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.luminance_offset = Some(obj);
                     }
-                    b"a:sat" => {
+                    "a:sat" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.saturation = Some(obj);
                     }
-                    b"a:satMod" => {
+                    "a:satMod" => {
                         let mut obj = PercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.saturation_modulation = Some(obj);
                     }
-                    b"a:shade" => {
+                    "a:shade" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.shade = Some(obj);
                     }
-                    b"a:alpha" => {
+                    "a:alpha" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.alpha = Some(obj);
                     }
-                    b"a:tint" => {
+                    "a:tint" => {
                         let mut obj = PositiveFixedPercentageType::default();
                         obj.set_attributes(reader, e, false);
                         self.tint = Some(obj);
@@ -272,7 +272,7 @@ impl SchemeColor {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:schemeClr" {
+                if e.name().into_inner() == "a:schemeClr" {
                     return;
                 }
             },

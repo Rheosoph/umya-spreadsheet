@@ -91,11 +91,11 @@ impl BlipFill {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:blip" => {
+                    "a:blip" => {
                         self.blip
                             .set_attributes(reader, e, drawing_relationships.unwrap(), false);
                         }
-                    b"a:stretch" => {
+                    "a:stretch" => {
                         self.stretch.set_attributes(reader, e);
                     }
                     _ => (),
@@ -103,11 +103,11 @@ impl BlipFill {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:blip" => {
+                    "a:blip" => {
                         self.blip
                             .set_attributes(reader, e, drawing_relationships.unwrap(), true);
                         }
-                    b"a:srcRect" => {
+                    "a:srcRect" => {
                         let mut source_rectangle = SourceRectangle::default();
                         source_rectangle.set_attributes(reader, e);
                         self.set_source_rectangle(source_rectangle);
@@ -116,7 +116,7 @@ impl BlipFill {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:blipFill" {
+                if e.name().into_inner() == "a:blipFill" {
                     return;
                 }
             },

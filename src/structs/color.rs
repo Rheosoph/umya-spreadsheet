@@ -239,19 +239,19 @@ impl Color {
         for a in e.attributes().with_checks(false) {
             match a {
                 Ok(ref attr) => match attr.key.0 {
-                    b"indexed" => {
+                    "indexed" => {
                         self.indexed
                             .set_value_string(get_attribute_value(attr).unwrap());
                     }
-                    b"theme" => {
+                    "theme" => {
                         self.theme_index
                             .set_value_string(get_attribute_value(attr).unwrap());
                     }
-                    b"rgb" => {
+                    "rgb" => {
                         self.argb
                             .set_value_string(get_attribute_value(attr).unwrap());
                     }
-                    b"tint" => {
+                    "tint" => {
                         self.tint
                             .set_value_string(get_attribute_value(attr).unwrap());
                     }
@@ -269,10 +269,10 @@ impl Color {
         loop {
             match reader.read_event_into(&mut buf) {
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"color" => return,
-                    b"fgColor" => return,
-                    b"bgColor" => return,
-                    b"tabColor" => return,
+                    "color" => return,
+                    "fgColor" => return,
+                    "bgColor" => return,
+                    "tabColor" => return,
                     _ => (),
                 },
                 Ok(Event::Eof) => panic!(

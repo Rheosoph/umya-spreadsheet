@@ -39,13 +39,13 @@ impl PositiveFixedPercentageType {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:shade" {
+                if e.name().into_inner() == "a:shade" {
                     return;
                 }
-                if e.name().into_inner() == b"a:alpha" {
+                if e.name().into_inner() == "a:alpha" {
                     return;
                 }
-                if e.name().into_inner() == b"a:tint" {
+                if e.name().into_inner() == "a:tint" {
                     return;
                 }
             },

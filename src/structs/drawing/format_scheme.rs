@@ -97,7 +97,7 @@ impl FormatScheme {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"name") {
+        if let Some(v) = get_attribute(e, "name") {
             self.name.set_value(v);
         }
 
@@ -105,22 +105,22 @@ impl FormatScheme {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:fillStyleLst" => {
+                    "a:fillStyleLst" => {
                         let mut obj = FillStyleList::default();
                         obj.set_attributes(reader, e);
                         self.fill_style_list = obj;
                     }
-                    b"a:lnStyleLst" => {
+                    "a:lnStyleLst" => {
                         let mut obj = LineStyleList::default();
                         obj.set_attributes(reader, e);
                         self.line_style_list = obj;
                     }
-                    b"a:effectStyleLst" => {
+                    "a:effectStyleLst" => {
                         let mut obj = EffectStyleList::default();
                         obj.set_attributes(reader, e);
                         self.effect_style_list = obj;
                     }
-                    b"a:bgFillStyleLst" => {
+                    "a:bgFillStyleLst" => {
                         let mut obj = BackgroundFillStyleList::default();
                         obj.set_attributes(reader, e);
                         self.background_fill_style_list = obj;
@@ -129,7 +129,7 @@ impl FormatScheme {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:fmtScheme" {
+                if e.name().into_inner() == "a:fmtScheme" {
                     return
                 }
             },

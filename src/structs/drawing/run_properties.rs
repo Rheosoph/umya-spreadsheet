@@ -282,31 +282,31 @@ impl RunProperties {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"kumimoji") {
+        if let Some(v) = get_attribute(e, "kumimoji") {
             self.set_kumimoji(v);
         }
-        if let Some(v) = get_attribute(e, b"lang") {
+        if let Some(v) = get_attribute(e, "lang") {
             self.set_language(v);
         }
-        if let Some(v) = get_attribute(e, b"altLang") {
+        if let Some(v) = get_attribute(e, "altLang") {
             self.set_alternative_language(v);
         }
-        if let Some(v) = get_attribute(e, b"b") {
+        if let Some(v) = get_attribute(e, "b") {
             self.set_bold(v);
         }
-        if let Some(v) = get_attribute(e, b"sz") {
+        if let Some(v) = get_attribute(e, "sz") {
             self.set_sz(v);
         }
-        if let Some(v) = get_attribute(e, b"strike") {
+        if let Some(v) = get_attribute(e, "strike") {
             self.set_strike(v);
         }
-        if let Some(v) = get_attribute(e, b"i") {
+        if let Some(v) = get_attribute(e, "i") {
             self.set_italic(v);
         }
-        if let Some(v) = get_attribute(e, b"cap") {
+        if let Some(v) = get_attribute(e, "cap") {
             self.capital.set_value_string(v);
         }
-        if let Some(v) = get_attribute(e, b"spc") {
+        if let Some(v) = get_attribute(e, "spc") {
             self.spacing.set_value_string(v);
         }
 
@@ -318,22 +318,22 @@ impl RunProperties {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:solidFill" => {
+                "a:solidFill" => {
                     let mut obj = SolidFill::default();
                     obj.set_attributes(reader, e);
                     self.set_solid_fill(obj);
                 }
-                b"a:ln" => {
+                "a:ln" => {
                     let mut obj = Outline::default();
                     obj.set_attributes(reader, e);
                     self.set_outline(obj);
                 }
-                b"a:gradFill" => {
+                "a:gradFill" => {
                     let mut obj = GradientFill::default();
                     obj.set_attributes(reader, e);
                     self.set_gradient_fill(obj);
                 }
-                b"a:effectLst" => {
+                "a:effectLst" => {
                     let mut effect_list = EffectList::default();
                     effect_list.set_attributes(reader, e, false);
                     self.set_effect_list(effect_list);
@@ -343,27 +343,27 @@ impl RunProperties {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                b"a:latin" => {
+                "a:latin" => {
                     let mut obj = TextFontType::default();
                     obj.set_attributes(reader, e, true);
                     self.set_latin_font(obj);
                 }
-                b"a:ea" => {
+                "a:ea" => {
                     let mut obj = TextFontType::default();
                     obj.set_attributes(reader, e, true);
                     self.set_east_asian_font(obj);
                 }
-                b"a:cs" => {
+                "a:cs" => {
                     let mut obj = TextFontType::default();
                     obj.set_attributes(reader, e, true);
                     self.set_complex_script_font(obj);
                 }
-                b"a:noFill" => {
+                "a:noFill" => {
                     let mut obj = NoFill::default();
                     obj.set_attributes(reader, e, true);
                     self.set_no_fill(obj);
                 }
-                b"a:effectLst" => {
+                "a:effectLst" => {
                     let mut obj = EffectList::default();
                     obj.set_attributes(reader, e, true);
                     self.set_effect_list(obj);
@@ -373,9 +373,9 @@ impl RunProperties {
             },
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                b"a:rPr" => return,
-                b"a:endParaRPr" => return,
-                b"a:defRPr" => return,
+                "a:rPr" => return,
+                "a:endParaRPr" => return,
+                "a:defRPr" => return,
                 _ => (),
                 }
             },

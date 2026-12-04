@@ -154,25 +154,25 @@ impl OuterShadow {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"blurRad") {
+        if let Some(v) = get_attribute(e, "blurRad") {
             self.set_blur_radius(v);
         }
-        if let Some(v) = get_attribute(e, b"dist") {
+        if let Some(v) = get_attribute(e, "dist") {
             self.set_distance(v);
         }
-        if let Some(v) = get_attribute(e, b"dir") {
+        if let Some(v) = get_attribute(e, "dir") {
             self.set_direction(v);
         }
-        if let Some(v) = get_attribute(e, b"sx") {
+        if let Some(v) = get_attribute(e, "sx") {
             self.set_horizontal_ratio(v);
         }
-        if let Some(v) = get_attribute(e, b"sy") {
+        if let Some(v) = get_attribute(e, "sy") {
             self.set_vertical_ratio(v);
         }
-        if let Some(v) = get_attribute(e, b"algn") {
+        if let Some(v) = get_attribute(e, "algn") {
             self.set_alignment(v);
         }
-        if let Some(v) = get_attribute(e, b"rotWithShape") {
+        if let Some(v) = get_attribute(e, "rotWithShape") {
             self.set_rotate_with_shape(v);
         }
 
@@ -180,12 +180,12 @@ impl OuterShadow {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:schemeClr" => {
+                    "a:schemeClr" => {
                         let mut obj = SchemeColor::default();
                         obj.set_attributes(reader, e, true);
                         self.set_scheme_color(obj);
                     }
-                    b"a:srgbClr" => {
+                    "a:srgbClr" => {
                         let mut obj = RgbColorModelHex::default();
                         obj.set_attributes(reader, e, true);
                         self.set_rgb_color_model_hex(obj);
@@ -195,17 +195,17 @@ impl OuterShadow {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:prstClr" => {
+                    "a:prstClr" => {
                         let mut obj = PresetColor::default();
                         obj.set_attributes(reader, e);
                         self.set_preset_color(obj);
                     }
-                    b"a:schemeClr" => {
+                    "a:schemeClr" => {
                         let mut obj = SchemeColor::default();
                         obj.set_attributes(reader, e, false);
                         self.set_scheme_color(obj);
                     }
-                    b"a:srgbClr" => {
+                    "a:srgbClr" => {
                         let mut obj = RgbColorModelHex::default();
                         obj.set_attributes(reader, e, false);
                         self.set_rgb_color_model_hex(obj);
@@ -214,7 +214,7 @@ impl OuterShadow {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:outerShdw" {
+                if e.name().into_inner() == "a:outerShdw" {
                     return
                 }
             },

@@ -65,14 +65,14 @@ impl GradientStop {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"color" {
+                if e.name().into_inner() == "color" {
                     let mut obj = Color::default();
                     obj.set_attributes(reader, e, true);
                     self.set_color(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"stop" {
+                if e.name().into_inner() == "stop" {
                     return
                 }
             },

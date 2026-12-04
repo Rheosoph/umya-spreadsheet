@@ -79,11 +79,11 @@ impl Columns {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"col" {
+                if e.name().into_inner() == "col" {
                     let mut obj = Column::default();
                     obj.set_attributes(reader, e, stylesheet);
-                    let min = get_attribute(e, b"min").unwrap().parse::<u32>().unwrap();
-                    let max = get_attribute(e, b"max").unwrap().parse::<u32>().unwrap();
+                    let min = get_attribute(e, "min").unwrap().parse::<u32>().unwrap();
+                    let max = get_attribute(e, "max").unwrap().parse::<u32>().unwrap();
                     for i in min..=max {
                         obj.set_col_num(i);
                         self.set_column(obj.clone());
@@ -91,7 +91,7 @@ impl Columns {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"cols" {
+                if e.name().into_inner() == "cols" {
                     return
                 }
             },

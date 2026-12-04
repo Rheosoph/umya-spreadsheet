@@ -103,13 +103,13 @@ impl RadarChart {
             reader,
             Event::Start(ref e) => {
                 match e.name().0 {
-                    b"c:ser" => {
+                    "c:ser" => {
                         let mut obj = AreaChartSeries::default();
                         obj.set_attributes(reader, e);
                         self.get_area_chart_series_list_mut()
                             .add_area_chart_series(obj);
                         }
-                    b"c:dLbls" => {
+                    "c:dLbls" => {
                         self.data_labels.set_attributes(reader, e);
                     }
                     _ => (),
@@ -117,13 +117,13 @@ impl RadarChart {
             },
             Event::Empty(ref e) => {
                 match e.name().0 {
-                    b"c:radarStyle" => {
+                    "c:radarStyle" => {
                         self.radar_style.set_attributes(reader, e);
                     }
-                    b"c:varyColors" => {
+                    "c:varyColors" => {
                         self.vary_colors.set_attributes(reader, e);
                     }
-                    b"c:axId" => {
+                    "c:axId" => {
                         let mut obj = AxisId::default();
                         obj.set_attributes(reader, e);
                         self.add_axis_id(obj);
@@ -132,7 +132,7 @@ impl RadarChart {
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:radarChart" {
+                if e.name().0 == "c:radarChart" {
                     return;
                 }
             },

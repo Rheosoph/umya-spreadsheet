@@ -77,14 +77,14 @@ impl PageMargins {
         e: &BytesStart,
     ) {
         self.bottom
-            .set_value_string(get_attribute(e, b"b").unwrap());
-        self.left.set_value_string(get_attribute(e, b"l").unwrap());
-        self.right.set_value_string(get_attribute(e, b"r").unwrap());
-        self.top.set_value_string(get_attribute(e, b"t").unwrap());
+            .set_value_string(get_attribute(e, "b").unwrap());
+        self.left.set_value_string(get_attribute(e, "l").unwrap());
+        self.right.set_value_string(get_attribute(e, "r").unwrap());
+        self.top.set_value_string(get_attribute(e, "t").unwrap());
         self.header
-            .set_value_string(get_attribute(e, b"header").unwrap());
+            .set_value_string(get_attribute(e, "header").unwrap());
         self.footer
-            .set_value_string(get_attribute(e, b"footer").unwrap());
+            .set_value_string(get_attribute(e, "footer").unwrap());
     }
 
     pub(crate) fn write_to(&self, writer: &mut Writer<Cursor<Vec<u8>>>) {

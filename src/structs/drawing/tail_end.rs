@@ -51,15 +51,15 @@ impl TailEnd {
         e: &BytesStart,
         empty_flag: bool,
     ) {
-        if let Some(v) = get_attribute(e, b"type") {
+        if let Some(v) = get_attribute(e, "type") {
             self.set_type(v);
         }
 
-        if let Some(v) = get_attribute(e, b"w") {
+        if let Some(v) = get_attribute(e, "w") {
             self.set_width(v);
         }
 
-        if let Some(v) = get_attribute(e, b"len") {
+        if let Some(v) = get_attribute(e, "len") {
             self.set_length(v);
         }
 
@@ -70,7 +70,7 @@ impl TailEnd {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:tailEnd" {
+                if e.name().into_inner() == "a:tailEnd" {
                     return;
                 }
             },

@@ -135,12 +135,12 @@ impl PatternFill {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"fgColor" => {
+                    "fgColor" => {
                         let mut obj = Color::default();
                         obj.set_attributes(reader, e, true);
                         self.set_foreground_color(obj);
                     }
-                    b"bgColor" => {
+                    "bgColor" => {
                         let mut obj = Color::default();
                         obj.set_attributes(reader, e, true);
                         self.set_background_color(obj);
@@ -149,7 +149,7 @@ impl PatternFill {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"patternFill" {
+                if e.name().into_inner() == "patternFill" {
                     return
                 }
             },

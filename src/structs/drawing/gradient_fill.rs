@@ -104,12 +104,12 @@ impl GradientFill {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                b"a:lin" => {
+                "a:lin" => {
                     let mut obj = LinearGradientFill::default();
                     obj.set_attributes(reader, e, true);
                     self.set_linear_gradient_fill(obj);
                 }
-                b"a:tileRect" => {
+                "a:tileRect" => {
                     let mut obj = TileRectangle::default();
                     obj.set_attributes(reader, e, true);
                     self.set_tile_rectangle(obj);
@@ -119,24 +119,24 @@ impl GradientFill {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:lin" => {
+                "a:lin" => {
                     let mut obj = LinearGradientFill::default();
                     obj.set_attributes(reader, e, false);
                     self.set_linear_gradient_fill(obj);
                 }
-                b"a:tileRect" => {
+                "a:tileRect" => {
                     let mut obj = TileRectangle::default();
                     obj.set_attributes(reader, e, false);
                     self.set_tile_rectangle(obj);
                 }
-                b"a:gsLst" => {
+                "a:gsLst" => {
                     self.gradient_stop_list.set_attributes(reader, e);
                 }
                 _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:gradFill" {
+                if e.name().into_inner() == "a:gradFill" {
                     return
                 }
             },

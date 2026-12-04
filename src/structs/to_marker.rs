@@ -1,3 +1,5 @@
+use crate::reader::driver::ReadEventCoalesced;
+use crate::reader::driver::BytesTextCompat;
 // to
 use crate::writer::driver::*;
 use quick_xml::events::{BytesStart, Event};
@@ -84,23 +86,24 @@ impl ToMarker {
     ) {
         let mut string_value: String = String::new();
         let mut buf = Vec::new();
+        let mut stash = None;
         loop {
-            match reader.read_event_into(&mut buf) {
+            match reader.read_event_coalesced(&mut buf, &mut stash) {
                 Ok(Event::Text(e)) => string_value = e.unescape().unwrap().to_string(),
                 Ok(Event::End(ref e)) => match e.name().0 {
-                    b"xdr:col" => {
+                    "xdr:col" => {
                         self.col = string_value.parse::<usize>().unwrap();
                     }
-                    b"xdr:colOff" => {
+                    "xdr:colOff" => {
                         self.col_off = string_value.parse::<usize>().unwrap();
                     }
-                    b"xdr:row" => {
+                    "xdr:row" => {
                         self.row = string_value.parse::<usize>().unwrap();
                     }
-                    b"xdr:rowOff" => {
+                    "xdr:rowOff" => {
                         self.row_off = string_value.parse::<usize>().unwrap();
                     }
-                    b"to" => return,
+                    "to" => return,
                     _ => (),
                 },
                 Ok(Event::Eof) => panic!("Error: Could not find {} end element", "to"),

@@ -83,7 +83,7 @@ impl DiagonalBorder {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"style") {
+        if let Some(v) = get_attribute(e, "style") {
             self.style.set_value_string(v);
         }
 
@@ -91,13 +91,13 @@ impl DiagonalBorder {
         loop {
             match reader.read_event_into(&mut buf) {
                 Ok(Event::Empty(ref e)) => match e.name().into_inner() {
-                    b"color" => {
+                    "color" => {
                         &mut self.color.set_attributes(reader, e);
                     }
                     _ => (),
                 },
                 Ok(Event::End(ref e)) => match e.name().into_inner() {
-                    b"diagonal" => return,
+                    "diagonal" => return,
                     _ => (),
                 },
                 Ok(Event::Eof) => panic!("Error: Could not find {} end element", "diagonal"),

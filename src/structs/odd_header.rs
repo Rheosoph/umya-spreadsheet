@@ -46,7 +46,7 @@ impl OddHeader {
                 self.set_value(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-                if e.name().0 == b"oddHeader" {
+                if e.name().0 == "oddHeader" {
                     return
                 }
             },

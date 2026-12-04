@@ -42,8 +42,8 @@ impl GraphicData {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"c:chart" {
-                    let chart_id = get_attribute(e, b"r:id").unwrap();
+                if e.name().into_inner() == "c:chart" {
+                    let chart_id = get_attribute(e, "r:id").unwrap();
                     let relationship = drawing_relationships
                         .unwrap()
                         .get_relationship_by_rid(&chart_id);
@@ -51,7 +51,7 @@ impl GraphicData {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:graphicData" {
+                if e.name().into_inner() == "a:graphicData" {
                     return;
                 }
             },

@@ -93,17 +93,17 @@ impl Transform {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:off" => {
+                    "a:off" => {
                         self.offset.set_attributes(reader, e);
                     }
-                    b"a:ext" => {
+                    "a:ext" => {
                         self.extents.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"xdr:xfrm" {
+                if  e.name().into_inner() == "xdr:xfrm" {
                     return;
                 }
             },

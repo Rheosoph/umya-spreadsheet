@@ -101,19 +101,19 @@ impl Border {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"color" {
+                if e.name().into_inner() == "color" {
                     self.color.set_attributes(reader, e, true);
                 }
             },
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"left" => return,
-                    b"right" => return,
-                    b"top" => return,
-                    b"bottom" => return,
-                    b"diagonal" => return,
-                    b"vertical" => return,
-                    b"horizontal" => return,
+                    "left" => return,
+                    "right" => return,
+                    "top" => return,
+                    "bottom" => return,
+                    "diagonal" => return,
+                    "vertical" => return,
+                    "horizontal" => return,
                     _ => (),
                 }
             },

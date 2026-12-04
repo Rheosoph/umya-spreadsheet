@@ -39,9 +39,9 @@ impl StartConnection {
         _reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.id.set_value_string(get_attribute(e, b"id").unwrap());
+        self.id.set_value_string(get_attribute(e, "id").unwrap());
         self.index
-            .set_value_string(get_attribute(e, b"idx").unwrap());
+            .set_value_string(get_attribute(e, "idx").unwrap());
     }
 
     #[inline]

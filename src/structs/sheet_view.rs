@@ -195,12 +195,12 @@ impl SheetView {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"pane" => {
+                    "pane" => {
                         let mut obj = Pane::default();
                         obj.set_attributes(reader, e);
                         self.set_pane(obj);
                     }
-                    b"selection" => {
+                    "selection" => {
                         let mut obj = Selection::default();
                         obj.set_attributes(reader, e);
                         self.set_selection(obj);
@@ -209,7 +209,7 @@ impl SheetView {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"sheetView" {
+                if e.name().into_inner() == "sheetView" {
                     return
                 }
             },

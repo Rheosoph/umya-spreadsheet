@@ -76,7 +76,7 @@ impl SharedStringTable {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"si" {
+                if e.name().into_inner() == "si" {
                     let mut shared_string_item = SharedStringItem::default();
                     shared_string_item.set_attributes(reader, e);
 
@@ -88,7 +88,7 @@ impl SharedStringTable {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"sst" {
+                if e.name().into_inner() == "sst" {
                     return
                 }
             },

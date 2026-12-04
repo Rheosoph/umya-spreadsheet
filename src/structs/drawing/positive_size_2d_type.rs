@@ -53,8 +53,8 @@ impl PositiveSize2DType {
             reader,
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"a:ext" => return,
-                    b"a:chExt" => return,
+                    "a:ext" => return,
+                    "a:chExt" => return,
                     _ => (),
                 }
             },

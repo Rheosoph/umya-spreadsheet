@@ -64,12 +64,12 @@ impl Color2Type {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                b"a:srgbClr" => {
+                "a:srgbClr" => {
                     let mut obj = RgbColorModelHex::default();
                     obj.set_attributes(reader, e, true);
                     self.rgb_color_model_hex = Some(Box::new(obj));
                 }
-                b"a:sysClr" => {
+                "a:sysClr" => {
                     let mut obj = SystemColor::default();
                     obj.set_attributes(reader, e, true);
                     self.system_color = Some(Box::new(obj));
@@ -79,12 +79,12 @@ impl Color2Type {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:srgbClr" => {
+                "a:srgbClr" => {
                     let mut obj = RgbColorModelHex::default();
                     obj.set_attributes(reader, e, false);
                     self.rgb_color_model_hex = Some(Box::new(obj));
                 }
-                b"a:sysClr" => {
+                "a:sysClr" => {
                     let mut obj = SystemColor::default();
                     obj.set_attributes(reader, e, false);
                     self.system_color = Some(Box::new(obj));
@@ -94,18 +94,18 @@ impl Color2Type {
             },
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                b"a:accent1" => return,
-                b"a:accent2" => return,
-                b"a:accent3" => return,
-                b"a:accent4" => return,
-                b"a:accent5" => return,
-                b"a:accent6" => return,
-                b"a:dk1" => return,
-                b"a:dk2" => return,
-                b"a:folHlink" => return,
-                b"a:hlink" => return,
-                b"a:lt1" => return,
-                b"a:lt2" => return,
+                "a:accent1" => return,
+                "a:accent2" => return,
+                "a:accent3" => return,
+                "a:accent4" => return,
+                "a:accent5" => return,
+                "a:accent6" => return,
+                "a:dk1" => return,
+                "a:dk2" => return,
+                "a:folHlink" => return,
+                "a:hlink" => return,
+                "a:lt1" => return,
+                "a:lt2" => return,
                 _ => (),
                 }
             },

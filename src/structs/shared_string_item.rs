@@ -91,17 +91,17 @@ impl SharedStringItem {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"t" => {
+                    "t" => {
                         let mut obj = Text::default();
                         obj.set_attributes(reader, e);
                         self.set_text(obj);
                     }
-                    b"r" => {
+                    "r" => {
                         let mut obj = TextElement::default();
                         obj.set_attributes(reader, e);
                         vec_text_element.push(obj);
                     }
-                    b"rPh" => {
+                    "rPh" => {
                         let mut obj = PhoneticRun::default();
                         obj.set_attributes(reader, e);
                     }
@@ -109,7 +109,7 @@ impl SharedStringItem {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"si" {
+                if e.name().into_inner() == "si" {
                     if !vec_text_element.is_empty() {
                         let mut obj = RichText::default();
                         obj.set_rich_text_elements(vec_text_element);

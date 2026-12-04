@@ -34,12 +34,12 @@ impl Scaling {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().0 == b"c:orientation" {
+                if e.name().0 == "c:orientation" {
                     self.orientation.set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:scaling" {
+                if e.name().0 == "c:scaling" {
                     return;
                 }
             },

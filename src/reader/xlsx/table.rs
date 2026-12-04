@@ -1,3 +1,5 @@
+use crate::reader::driver::ReadEventCoalesced;
+use crate::reader::driver::BytesTextCompat;
 use super::driver::*;
 use super::XlsxError;
 use crate::structs::raw::RawFile;
@@ -16,26 +18,27 @@ pub(crate) fn read(
     let mut reader = Reader::from_reader(data);
     reader.config_mut().trim_text(false);
     let mut buf = Vec::new();
+    let mut stash = None;
     let mut table = Table::default();
     let mut table_column = TableColumn::default();
     let mut string_value = String::new();
     loop {
-        match reader.read_event_into(&mut buf) {
+        match reader.read_event_coalesced(&mut buf, &mut stash) {
             Ok(Event::Empty(ref e)) => match e.name().into_inner() {
-                b"tableColumn" => {
+                "tableColumn" => {
                     table_column = TableColumn::default();
                     for a in e.attributes().with_checks(false) {
                         match a {
                             Ok(ref attr) => match attr.key.0 {
-                                b"name" => {
+                                "name" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_name(attr_val);
                                 }
-                                b"totalsRowLabel" => {
+                                "totalsRowLabel" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_totals_row_label_str(&attr_val);
                                 }
-                                b"totalsRowFunction" => {
+                                "totalsRowFunction" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_totals_row_function_str(&attr_val);
                                 }
@@ -50,7 +53,7 @@ pub(crate) fn read(
                         table_column = TableColumn::default();
                     }
                 }
-                b"tableStyleInfo" => {
+                "tableStyleInfo" => {
                     let mut name = String::new();
                     let mut show_first_col = false;
                     let mut show_last_col = false;
@@ -61,19 +64,19 @@ pub(crate) fn read(
                             Ok(ref attr) => {
                                 let attr_val = get_attribute_value(attr)?;
                                 match attr.key.0 {
-                                    b"name" => {
+                                    "name" => {
                                         name = attr_val;
                                     }
-                                    b"showFirstColumn" => {
+                                    "showFirstColumn" => {
                                         show_first_col = attr_val == "1";
                                     }
-                                    b"showLastColumn" => {
+                                    "showLastColumn" => {
                                         show_last_col = attr_val == "1";
                                     }
-                                    b"showRowStripes" => {
+                                    "showRowStripes" => {
                                         show_row_stripes = attr_val == "1";
                                     }
-                                    b"showColumnStripes" => {
+                                    "showColumnStripes" => {
                                         show_col_stripes = attr_val == "1";
                                     }
                                     _ => {}
@@ -96,28 +99,28 @@ pub(crate) fn read(
             },
             Ok(Event::Text(e)) => string_value = e.unescape().unwrap().to_string(),
             Ok(Event::Start(ref e)) => match e.name().into_inner() {
-                b"table" => {
+                "table" => {
                     for a in e.attributes().with_checks(false) {
                         match a {
                             Ok(ref attr) => {
                                 let attr_val = get_attribute_value(attr)?;
                                 match attr.key.0 {
-                                    b"displayName" => {
+                                    "displayName" => {
                                         table.set_display_name(&attr_val);
                                     }
-                                    b"name" => {
+                                    "name" => {
                                         table.set_name(&attr_val);
                                     }
-                                    b"ref" => {
+                                    "ref" => {
                                         let area_coords: Vec<&str> = attr_val.split(':').collect();
                                         if area_coords.len() == 2 {
                                             table.set_area((area_coords[0], area_coords[1]));
                                         }
                                     }
-                                    b"totalsRowShown" => {
+                                    "totalsRowShown" => {
                                         table.set_totals_row_shown_str(&attr_val);
                                     }
-                                    b"totalsRowCount" => {
+                                    "totalsRowCount" => {
                                         table.set_totals_row_count_str(&attr_val);
                                     }
                                     _ => {}
@@ -127,20 +130,20 @@ pub(crate) fn read(
                         }
                     }
                 }
-                b"tableColumn" => {
+                "tableColumn" => {
                     table_column = TableColumn::default();
                     for a in e.attributes().with_checks(false) {
                         match a {
                             Ok(ref attr) => match attr.key.0 {
-                                b"name" => {
+                                "name" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_name(attr_val);
                                 }
-                                b"totalsRowLabel" => {
+                                "totalsRowLabel" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_totals_row_label_str(&attr_val);
                                 }
-                                b"totalsRowFunction" => {
+                                "totalsRowFunction" => {
                                     let attr_val = get_attribute_value(attr)?;
                                     table_column.set_totals_row_function_str(&attr_val);
                                 }
@@ -153,11 +156,11 @@ pub(crate) fn read(
                 _ => (),
             },
             Ok(Event::End(ref e)) => match e.name().into_inner() {
-                b"calculatedColumnFormula" => {
+                "calculatedColumnFormula" => {
                     table_column.set_calculated_column_formula(string_value);
                     string_value = String::new();
                 }
-                b"tableColumn" => {
+                "tableColumn" => {
                     // add column to table (if it has a name)
                     if !table_column.get_name().is_empty() {
                         table.add_column(table_column);

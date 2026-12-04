@@ -269,7 +269,7 @@ impl ConditionalFormattingRule {
         set_string_from_xml!(self, e, r#type, "type");
         set_string_from_xml!(self, e, operator, "operator");
 
-        if let Some(v) = get_attribute(e, b"dxfId") {
+        if let Some(v) = get_attribute(e, "dxfId") {
             let dxf_id = v.parse::<usize>().unwrap();
             let style = differential_formats.get_style(dxf_id);
             self.set_style(style);
@@ -293,22 +293,22 @@ impl ConditionalFormattingRule {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"colorScale" => {
+                    "colorScale" => {
                         let mut obj = ColorScale::default();
                         obj.set_attributes(reader, e);
                         self.color_scale = Some(obj);
                     }
-                    b"dataBar" => {
+                    "dataBar" => {
                         let mut obj = DataBar::default();
                         obj.set_attributes(reader, e);
                         self.data_bar = Some(obj);
                     }
-                    b"iconSet" => {
+                    "iconSet" => {
                         let mut obj = IconSet::default();
                         obj.set_attributes(reader, e);
                         self.icon_set = Some(obj);
                     }
-                    b"formula" => {
+                    "formula" => {
                         let mut obj = Formula::default();
                         obj.set_attributes(reader, e);
                         self.formula = Some(Box::new(obj));
@@ -317,7 +317,7 @@ impl ConditionalFormattingRule {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"cfRule" {
+                if e.name().into_inner() == "cfRule" {
                     return
                 }
             },

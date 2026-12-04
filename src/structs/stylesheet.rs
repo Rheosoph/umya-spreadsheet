@@ -380,38 +380,38 @@ impl Stylesheet {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"numFmts" => {
+                    "numFmts" => {
                         self.numbering_formats.set_attributes(reader, e);
                     }
-                    b"fonts" => {
+                    "fonts" => {
                         self.fonts.set_attributes(reader, e);
                     }
-                    b"fills" => {
+                    "fills" => {
                         self.fills.set_attributes(reader, e);
                     }
-                    b"borders" => {
+                    "borders" => {
                         self.borders.set_attributes(reader, e);
                     }
-                    b"cellStyleXfs" => {
+                    "cellStyleXfs" => {
                         self.cell_style_formats.set_attributes(reader, e);
                     }
-                    b"cellXfs" => {
+                    "cellXfs" => {
                         self.cell_formats.set_attributes(reader, e);
                     }
-                    b"cellStyles" => {
+                    "cellStyles" => {
                         self.cell_styles.set_attributes(reader, e);
                     }
-                    b"dxfs" => {
+                    "dxfs" => {
                         self.differential_formats.set_attributes(reader, e);
                     }
-                    b"colors" => {
+                    "colors" => {
                         self.colors.set_attributes(reader, e);
                     }
                     _ => (),
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"styleSheet" {
+                if e.name().into_inner() == "styleSheet" {
                     return
                 }
             },

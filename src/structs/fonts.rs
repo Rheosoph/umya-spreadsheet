@@ -57,20 +57,20 @@ impl Fonts {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"font" {
+                if e.name().into_inner() == "font" {
                     let obj = Font::default();
                     self.set_font(obj);
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"font" {
+                if e.name().into_inner() == "font" {
                     let mut obj = Font::default();
                     obj.set_attributes(reader, e);
                     self.set_font(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"fonts" {
+                if e.name().into_inner() == "fonts" {
                     return
                 }
             },

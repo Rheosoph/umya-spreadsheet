@@ -42,15 +42,15 @@ impl AdjustValueList {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:gd" {
+                if e.name().into_inner() == "a:gd" {
                     let mut shape_guide = ShapeGuide::default();
-                    shape_guide.set_name(get_attribute(e, b"name").unwrap());
-                    shape_guide.set_fmla(get_attribute(e, b"fmla").unwrap());
+                    shape_guide.set_name(get_attribute(e, "name").unwrap());
+                    shape_guide.set_fmla(get_attribute(e, "fmla").unwrap());
                     self.add_shape_guide_collection(shape_guide);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:avLst" {
+                if e.name().into_inner() == "a:avLst" {
                     return;
                 }
             },

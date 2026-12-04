@@ -142,26 +142,26 @@ impl OleObject {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"mc:Choice" => {
+                    "mc:Choice" => {
                         alternate_content = "Choice";
                         set_string_from_xml!(self, e, requires, "Requires");
                     }
-                    b"mc:Fallback" => {
+                    "mc:Fallback" => {
                         alternate_content = "Fallback";
                     }
-                    b"oleObject" => {
+                    "oleObject" => {
                         if alternate_content == "Choice" {
                             self.prog_id
-                                .set_value_string(get_attribute(e, b"progId").unwrap());
+                                .set_value_string(get_attribute(e, "progId").unwrap());
 
-                            let r_id = get_attribute(e, b"r:id").unwrap();
+                            let r_id = get_attribute(e, "r:id").unwrap();
                             let attached_file =
                                 relationships.get_relationship_by_rid(&r_id).get_raw_file();
                             self.set_object_extension(attached_file.get_extension());
                             self.set_object_data(attached_file.get_file_data().clone());
                         }
                     }
-                    b"objectPr" => {
+                    "objectPr" => {
                         let mut obj = EmbeddedObjectProperties::default();
                         obj.set_attributes(reader, e, relationships);
                         self.set_embedded_object_properties(obj);
@@ -170,7 +170,7 @@ impl OleObject {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"mc:AlternateContent" {
+                if e.name().into_inner() == "mc:AlternateContent" {
                     return
                 }
             },

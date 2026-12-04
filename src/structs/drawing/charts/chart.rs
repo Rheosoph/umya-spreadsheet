@@ -196,56 +196,56 @@ impl Chart {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => match e.name().into_inner() {
-                b"c:title" => {
+                "c:title" => {
                     let mut obj = Title::default();
                     obj.set_attributes(reader, e);
                     self.set_title(obj);
                 }
-                b"c:view3D" => {
+                "c:view3D" => {
                     let mut obj = View3D::default();
                     obj.set_attributes(reader, e);
                     self.set_view_3d(obj);
                 }
-                b"c:floor" => {
+                "c:floor" => {
                     let mut obj = Floor::default();
                     obj.set_attributes(reader, e);
                     self.set_floor(obj);
                 }
-                b"c:sideWall" => {
+                "c:sideWall" => {
                     let mut obj = SideWall::default();
                     obj.set_attributes(reader, e);
                     self.set_side_wall(obj);
                 }
-                b"c:backWall" => {
+                "c:backWall" => {
                     let mut obj = BackWall::default();
                     obj.set_attributes(reader, e);
                     self.set_back_wall(obj);
                 }
-                b"c:plotArea" => {
+                "c:plotArea" => {
                     self.plot_area.set_attributes(reader, e);
                 }
-                b"c:legend" => {
+                "c:legend" => {
                     self.legend.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::Empty(ref e) => match e.name().into_inner() {
-                b"c:autoTitleDeleted" => {
+                "c:autoTitleDeleted" => {
                     self.auto_title_deleted.set_attributes(reader, e);
                 }
-                b"c:plotVisOnly" => {
+                "c:plotVisOnly" => {
                     self.plot_visible_only.set_attributes(reader, e);
                 }
-                b"c:dispBlanksAs" => {
+                "c:dispBlanksAs" => {
                     self.display_blanks_as.set_attributes(reader, e);
                 }
-                b"c:showDLblsOverMax" => {
+                "c:showDLblsOverMax" => {
                     self.show_data_labels_over_maximum.set_attributes(reader, e);
                 }
                 _ => (),
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"c:chart" {
+                if e.name().into_inner() == "c:chart" {
                     return;
                 }
             },

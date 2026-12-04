@@ -65,28 +65,28 @@ impl ConditionalFormatting {
         e: &BytesStart,
         differential_formats: &DifferentialFormats,
     ) {
-        if let Some(v) = get_attribute(e, b"sqref") {
+        if let Some(v) = get_attribute(e, "sqref") {
             self.sequence_of_references.set_sqref(v);
         }
 
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"cfRule" {
+                if e.name().into_inner() == "cfRule" {
                     let mut obj = ConditionalFormattingRule::default();
                     obj.set_attributes(reader, e, differential_formats, true);
                     self.conditional_collection.push(obj);
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"cfRule" {
+                if e.name().into_inner() == "cfRule" {
                     let mut obj = ConditionalFormattingRule::default();
                     obj.set_attributes(reader, e, differential_formats, false);
                     self.conditional_collection.push(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"conditionalFormatting" {
+                if e.name().into_inner() == "conditionalFormatting" {
                     return
                 }
             },

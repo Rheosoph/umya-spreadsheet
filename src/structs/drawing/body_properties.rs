@@ -166,37 +166,37 @@ impl BodyProperties {
                 let key = attr.key.into_inner();
                 let value = get_attribute_value(&attr).unwrap();
                 match key {
-                    b"rot" => {
+                    "rot" => {
                         self.rotation.set_value_string(value);
                     }
-                    b"vertOverflow" => {
+                    "vertOverflow" => {
                         self.set_vert_overflow(value);
                     }
-                    b"horzOverflow" => {
+                    "horzOverflow" => {
                         self.set_horz_overflow(value);
                     }
-                    b"rtlCol" => {
+                    "rtlCol" => {
                         self.set_rtl_col(value);
                     }
-                    b"anchor" => {
+                    "anchor" => {
                         self.set_anchor(value);
                     }
-                    b"wrap" => {
+                    "wrap" => {
                         self.wrap.set_value_string(value);
                     }
-                    b"lIns" => {
+                    "lIns" => {
                         self.left_inset.set_value_string(value);
                     }
-                    b"tIns" => {
+                    "tIns" => {
                         self.top_inset.set_value_string(value);
                     }
-                    b"rIns" => {
+                    "rIns" => {
                         self.right_inset.set_value_string(value);
                     }
-                    b"bIns" => {
+                    "bIns" => {
                         self.bottom_inset.set_value_string(value);
                     }
-                    b"spcFirstLastPara" => {
+                    "spcFirstLastPara" => {
                         self.use_paragraph_spacing.set_value_string(value);
                     }
                     _ => {}
@@ -211,14 +211,14 @@ impl BodyProperties {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:spAutoFit" {
+                if e.name().into_inner() == "a:spAutoFit" {
                     let mut obj = ShapeAutoFit::default();
                     obj.set_attributes(reader, e);
                     self.set_shape_auto_fit(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:bodyPr" {
+                if e.name().into_inner() == "a:bodyPr" {
                      return
                 }
             },

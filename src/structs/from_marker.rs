@@ -97,19 +97,19 @@ impl FromMarker {
             reader,
             Event::Text(e) => string_value = e.unescape().unwrap().to_string(),
             Event::End(ref e) => match e.name().into_inner() {
-                b"xdr:col" => {
+                "xdr:col" => {
                     self.col = string_value.parse::<usize>().unwrap();
                 }
-                b"xdr:colOff" => {
+                "xdr:colOff" => {
                     self.col_off = string_value.parse::<usize>().unwrap();
                 }
-                b"xdr:row" => {
+                "xdr:row" => {
                     self.row = string_value.parse::<usize>().unwrap();
                 }
-                b"xdr:rowOff" => {
+                "xdr:rowOff" => {
                     self.row_off = string_value.parse::<usize>().unwrap();
                 }
-                b"from" => return,
+                "from" => return,
                 _ => (),
             },
             Event::Eof => panic!("Error: Could not find {} end element", "from")

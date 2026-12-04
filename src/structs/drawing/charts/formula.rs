@@ -1,3 +1,4 @@
+use crate::reader::driver::BytesTextCompat;
 use crate::xml_read_loop;
 
 // c:f
@@ -70,7 +71,7 @@ impl Formula {
                 self.set_address_str(e.unescape().unwrap());
             },
             Event::End(ref e) => {
-               if  e.name().0 == b"c:f" {
+               if  e.name().0 == "c:f" {
                    return;
                }
             },

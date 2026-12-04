@@ -243,27 +243,27 @@ impl Shape {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                b"v:fill" => {
+                "v:fill" => {
                     let mut obj = Fill::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_fill(obj);
                 }
-                b"v:shadow" => {
+                "v:shadow" => {
                     let mut obj = Shadow::default();
                     obj.set_attributes(reader, e);
                     self.set_shadow(obj);
                 }
-                b"v:path" => {
+                "v:path" => {
                     let mut obj = Path::default();
                     obj.set_attributes(reader, e);
                     self.set_path(obj);
                 }
-                b"v:stroke" => {
+                "v:stroke" => {
                     let mut obj = Stroke::default();
                     obj.set_attributes(reader, e);
                     self.set_stroke(obj);
                 }
-                b"v:imagedata" => {
+                "v:imagedata" => {
                     let mut obj = ImageData::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_image_data(obj);
@@ -273,12 +273,12 @@ impl Shape {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"v:textbox" => {
+                "v:textbox" => {
                     let mut obj = TextBox::default();
                     obj.set_attributes(reader, e);
                     self.set_text_box(obj);
                 }
-                b"x:ClientData" => {
+                "x:ClientData" => {
                     let mut obj = ClientData::default();
                     obj.set_attributes(reader, e);
                     self.set_client_data(obj);
@@ -287,7 +287,7 @@ impl Shape {
                 }
             },
             Event::End(ref e) => {
-                if  e.name().into_inner() == b"v:shape" {
+                if  e.name().into_inner() == "v:shape" {
                     return
                 }
             },

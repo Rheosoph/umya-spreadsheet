@@ -36,19 +36,19 @@ impl NonVisualShapeProperties {
         xml_read_loop!(
             reader,
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"xdr:cNvPr" {
+                if e.name().into_inner() == "xdr:cNvPr" {
                     self.non_visual_drawing_properties
                         .set_attributes(reader, e, true);
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"xdr:cNvPr" {
+                if e.name().into_inner() == "xdr:cNvPr" {
                     self.non_visual_drawing_properties
                         .set_attributes(reader, e, false);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:nvSpPr" {
+                if e.name().into_inner() == "xdr:nvSpPr" {
                     return;
                 }
             },

@@ -19,10 +19,10 @@ pub(crate) fn read<R: io::Read + io::Seek>(
     xml_read_loop!(
         reader,
         Event::Empty(ref e) => {
-            if e.name().into_inner() == b"Relationship" {
-                let id_value = get_attribute(e, b"Id").unwrap();
-                let type_value = get_attribute(e, b"Type").unwrap();
-                let target_value = get_attribute(e, b"Target").unwrap();
+            if e.name().into_inner() == "Relationship" {
+                let id_value = get_attribute(e, "Id").unwrap();
+                let type_value = get_attribute(e, "Type").unwrap();
+                let target_value = get_attribute(e, "Target").unwrap();
                 let target_value = target_value
                     .strip_prefix("/xl/")
                     .map(|t| t.to_owned())

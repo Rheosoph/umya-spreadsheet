@@ -117,7 +117,7 @@ impl TextParagraphPropertiesType {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:defRPr" => {
+                    "a:defRPr" => {
                         let mut obj = RunProperties::default();
                         obj.set_attributes(reader, e, true);
                         self.set_default_run_properties(obj);
@@ -127,17 +127,17 @@ impl TextParagraphPropertiesType {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"a:spcBef" => {
+                "a:spcBef" => {
                     let mut obj = SpaceBefore::default();
                     obj.set_attributes(reader, e);
                     self.set_space_before(obj);
                 }
-                b"a:spcAft" => {
+                "a:spcAft" => {
                     let mut obj = SpaceAfter::default();
                     obj.set_attributes(reader, e);
                     self.set_space_after(obj);
                 }
-                b"a:defRPr" => {
+                "a:defRPr" => {
                     let mut obj = RunProperties::default();
                     obj.set_attributes(reader, e, false);
                     self.set_default_run_properties(obj);
@@ -147,16 +147,16 @@ impl TextParagraphPropertiesType {
             },
             Event::End(ref e) => {
                 match e.name().into_inner() {
-                    b"a:defPPr"  => return,
-                    b"a:lvl1pPr" => return,
-                    b"a:lvl2pPr" => return,
-                    b"a:lvl3pPr" => return,
-                    b"a:lvl4pPr" => return,
-                    b"a:lvl5pPr" => return,
-                    b"a:lvl6pPr" => return,
-                    b"a:lvl7pPr" => return,
-                    b"a:lvl8pPr" => return,
-                    b"a:lvl9pPr" => return,
+                    "a:defPPr"  => return,
+                    "a:lvl1pPr" => return,
+                    "a:lvl2pPr" => return,
+                    "a:lvl3pPr" => return,
+                    "a:lvl4pPr" => return,
+                    "a:lvl5pPr" => return,
+                    "a:lvl6pPr" => return,
+                    "a:lvl7pPr" => return,
+                    "a:lvl8pPr" => return,
+                    "a:lvl9pPr" => return,
                     _ =>()
                 }
             },

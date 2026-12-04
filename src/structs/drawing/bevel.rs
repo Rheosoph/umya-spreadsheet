@@ -23,7 +23,7 @@ impl Bevel {
         xml_read_loop!(
             reader,
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:bevel" {
+                if e.name().into_inner() == "a:bevel" {
                     return;
                 }
             },

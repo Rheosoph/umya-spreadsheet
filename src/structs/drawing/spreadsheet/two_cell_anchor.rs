@@ -202,33 +202,33 @@ impl TwoCellAnchor {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                b"xdr:from" => {
+                "xdr:from" => {
                     self.from_marker.set_attributes(reader, e);
                 }
-                b"xdr:to" => {
+                "xdr:to" => {
                     self.to_marker.set_attributes(reader, e);
                 }
-                b"xdr:grpSp" => {
+                "xdr:grpSp" => {
                     let mut obj = GroupShape::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_group_shape(obj);
                 }
-                b"xdr:graphicFrame" => {
+                "xdr:graphicFrame" => {
                     let mut obj = GraphicFrame::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_graphic_frame(obj);
                 }
-                b"xdr:sp" => {
+                "xdr:sp" => {
                     let mut obj = Shape::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_shape(obj);
                 }
-                b"xdr:cxnSp" => {
+                "xdr:cxnSp" => {
                     let mut obj = ConnectionShape::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_connection_shape(obj);
                 }
-                b"xdr:pic" => {
+                "xdr:pic" => {
                     let mut obj = Picture::default();
                     obj.set_attributes(reader, e, drawing_relationships);
                     self.set_picture(obj);
@@ -237,7 +237,7 @@ impl TwoCellAnchor {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:twoCellAnchor" {
+                if e.name().into_inner() == "xdr:twoCellAnchor" {
                     return
                 }
             },

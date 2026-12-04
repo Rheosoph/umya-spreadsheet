@@ -35,14 +35,14 @@ impl StringLiteral {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().0 == b"c:pt" {
+                if e.name().0 == "c:pt" {
                     let mut obj = StringPoint::default();
                     obj.set_attributes(reader, e);
                     self.add_string_point_list(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().0 == b"c:strLit" {
+                if e.name().0 == "c:strLit" {
                     return;
                 }
             },

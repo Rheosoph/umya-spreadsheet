@@ -116,15 +116,15 @@ impl Transform2D {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"rot") {
+        if let Some(v) = get_attribute(e, "rot") {
             self.set_rot(v);
         }
 
-        if let Some(v) = get_attribute(e, b"flipH") {
+        if let Some(v) = get_attribute(e, "flipH") {
             self.set_flip_h(v);
         }
 
-        if let Some(v) = get_attribute(e, b"flipV") {
+        if let Some(v) = get_attribute(e, "flipV") {
             self.set_flip_v(v);
         }
 
@@ -132,18 +132,18 @@ impl Transform2D {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:off" => {
+                    "a:off" => {
                         self.offset.set_attributes(reader, e, true);
                     }
-                    b"a:ext" => {
+                    "a:ext" => {
                         self.extents.set_attributes(reader, e, true);
                     }
-                    b"a:chOff" => {
+                    "a:chOff" => {
                         let mut obj = Point2DType::default();
                         obj.set_attributes(reader, e, true);
                         self.set_child_offset(obj);
                     }
-                    b"a:chExt" => {
+                    "a:chExt" => {
                         let mut obj = PositiveSize2DType::default();
                         obj.set_attributes(reader, e, true);
                         self.set_child_extents(obj);
@@ -153,18 +153,18 @@ impl Transform2D {
             },
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:off" => {
+                    "a:off" => {
                         self.offset.set_attributes(reader, e, false);
                     }
-                    b"a:ext" => {
+                    "a:ext" => {
                         self.extents.set_attributes(reader, e, false);
                     }
-                    b"a:chOff" => {
+                    "a:chOff" => {
                         let mut obj = Point2DType::default();
                         obj.set_attributes(reader, e, false);
                         self.set_child_offset(obj);
                     }
-                    b"a:chExt" => {
+                    "a:chExt" => {
                         let mut obj = PositiveSize2DType::default();
                         obj.set_attributes(reader, e, false);
                         self.set_child_extents(obj);
@@ -173,7 +173,7 @@ impl Transform2D {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:xfrm" {
+                if e.name().into_inner() == "a:xfrm" {
                     return;
                 }
             },

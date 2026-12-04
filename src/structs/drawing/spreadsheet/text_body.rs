@@ -71,17 +71,17 @@ impl TextBody {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:p" => {
+                    "a:p" => {
                         let mut paragraph = Paragraph::default();
                         paragraph.set_attributes(reader, e);
                         self.add_paragraph(paragraph);
                     }
-                    b"a:bodyPr" => {
+                    "a:bodyPr" => {
                         let mut body_properties = BodyProperties::default();
                         body_properties.set_attributes(reader, e, false);
                         self.set_body_properties(body_properties);
                     }
-                    b"a:lstStyle" => {
+                    "a:lstStyle" => {
                         let mut obj = ListStyle::default();
                         obj.set_attributes(reader, e);
                         self.set_list_style(obj);
@@ -90,14 +90,14 @@ impl TextBody {
                 }
             },
             Event::Empty(ref e) => {
-                if e.name().into_inner() == b"a:bodyPr" {
+                if e.name().into_inner() == "a:bodyPr" {
                     let mut body_properties = BodyProperties::default();
                     body_properties.set_attributes(reader, e, true);
                     self.set_body_properties(body_properties);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:txBody" {
+                if e.name().into_inner() == "xdr:txBody" {
                     return;
                 }
             },

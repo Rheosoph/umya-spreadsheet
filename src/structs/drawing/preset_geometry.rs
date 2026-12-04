@@ -233,17 +233,17 @@ impl PresetGeometry {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.set_geometry(get_attribute(e, b"prst").unwrap());
+        self.set_geometry(get_attribute(e, "prst").unwrap());
 
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:avLst" {
+                if e.name().into_inner() == "a:avLst" {
                     self.get_adjust_value_list_mut().set_attributes(reader, e);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:prstGeom" {
+                if e.name().into_inner() == "a:prstGeom" {
                     return;
                 }
             },

@@ -46,14 +46,14 @@ impl EffectStyleList {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:effectStyle" {
+                if e.name().into_inner() == "a:effectStyle" {
                     let mut obj = EffectStyle::default();
                     obj.set_attributes(reader, e);
                     self.effect_style_collection.push(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:effectStyleLst" {
+                if e.name().into_inner() == "a:effectStyleLst" {
                     return
                 }
             },

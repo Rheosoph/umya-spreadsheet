@@ -66,11 +66,11 @@ impl NonVisualGraphicFrameProperties {
             reader,
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"xdr:cNvPr" => {
+                    "xdr:cNvPr" => {
                         self.non_visual_drawing_properties
                             .set_attributes(reader, e, true);
                     },
-                    b"xdr:cNvGraphicFramePr" => {
+                    "xdr:cNvGraphicFramePr" => {
                         self.non_visual_graphic_frame_drawing_properties
                             .set_attributes(reader, e);
                     },
@@ -78,13 +78,13 @@ impl NonVisualGraphicFrameProperties {
                 }
             },
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"xdr:cNvPr" {
+                if e.name().into_inner() == "xdr:cNvPr" {
                     self.non_visual_drawing_properties
                         .set_attributes(reader, e, false);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"xdr:nvGraphicFramePr" {
+                if e.name().into_inner() == "xdr:nvGraphicFramePr" {
                     return
                 }
             },

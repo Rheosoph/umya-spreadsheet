@@ -47,14 +47,14 @@ impl GradientStopList {
         xml_read_loop!(
             reader,
             Event::Start(ref e) => {
-                if e.name().into_inner() == b"a:gs" {
+                if e.name().into_inner() == "a:gs" {
                     let mut obj = GradientStop::default();
                     obj.set_attributes(reader, e);
                     self.add_gradient_stop(obj);
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:gsLst" {
+                if e.name().into_inner() == "a:gsLst" {
                     return
                 }
             },

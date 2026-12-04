@@ -64,7 +64,7 @@ impl GradientStop {
         reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        if let Some(v) = get_attribute(e, b"pos") {
+        if let Some(v) = get_attribute(e, "pos") {
             self.set_position(v.parse::<i32>().unwrap());
         }
 
@@ -72,12 +72,12 @@ impl GradientStop {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:schemeClr" => {
+                    "a:schemeClr" => {
                         let mut obj = SchemeColor::default();
                         obj.set_attributes(reader, e, false);
                         self.set_scheme_color(obj);
                     }
-                    b"a:srgbClr" => {
+                    "a:srgbClr" => {
                         let mut obj = RgbColorModelHex::default();
                         obj.set_attributes(reader, e, false);
                         self.set_rgb_color_model_hex(obj);
@@ -87,12 +87,12 @@ impl GradientStop {
             },
             Event::Empty(ref e) => {
                 match e.name().into_inner() {
-                    b"a:schemeClr" => {
+                    "a:schemeClr" => {
                         let mut obj = SchemeColor::default();
                         obj.set_attributes(reader, e, true);
                         self.set_scheme_color(obj);
                     }
-                    b"a:srgbClr" => {
+                    "a:srgbClr" => {
                         let mut obj = RgbColorModelHex::default();
                         obj.set_attributes(reader, e, true);
                         self.set_rgb_color_model_hex(obj);
@@ -101,7 +101,7 @@ impl GradientStop {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:gs" {
+                if e.name().into_inner() == "a:gs" {
                     return
                 }
             },

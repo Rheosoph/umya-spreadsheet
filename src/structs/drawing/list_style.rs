@@ -301,56 +301,56 @@ impl ListStyle {
             reader,
             Event::Start(ref e) => {
                 match e.name().into_inner() {
-                    b"a:effectLst" => {
+                    "a:effectLst" => {
                         let obj = EffectList::default();
                         self.set_effect_list(obj);
                     }
-                    b"a:defPPr" => {
+                    "a:defPPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_default_paragraph_properties(obj);
                     }
-                    b"a:lvl1pPr" => {
+                    "a:lvl1pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level1_paragraph_properties(obj);
                     }
-                    b"a:lvl2pPr" => {
+                    "a:lvl2pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level2_paragraph_properties(obj);
                     }
-                    b"a:lvl3pPr" => {
+                    "a:lvl3pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level3_paragraph_properties(obj);
                     }
-                    b"a:lvl4pPr" => {
+                    "a:lvl4pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level4_paragraph_properties(obj);
                     }
-                    b"a:lvl5pPr" => {
+                    "a:lvl5pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level5_paragraph_properties(obj);
                     }
-                    b"a:lvl6pPr" => {
+                    "a:lvl6pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level6_paragraph_properties(obj);
                     }
-                    b"a:lvl7pPr" => {
+                    "a:lvl7pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level7_paragraph_properties(obj);
                     }
-                    b"a:lvl8pPr" => {
+                    "a:lvl8pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level8_paragraph_properties(obj);
                     }
-                    b"a:lvl9pPr" => {
+                    "a:lvl9pPr" => {
                         let mut obj = TextParagraphPropertiesType::default();
                         obj.set_attributes(reader, e);
                         self.set_level9_paragraph_properties(obj);
@@ -359,7 +359,7 @@ impl ListStyle {
                 }
             },
             Event::End(ref e) => {
-                if e.name().into_inner() == b"a:lstStyle" {
+                if e.name().into_inner() == "a:lstStyle" {
                     return;
                 }
             },

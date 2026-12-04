@@ -27,7 +27,7 @@ impl Alpha {
         _reader: &mut Reader<R>,
         e: &BytesStart,
     ) {
-        self.set_val(get_attribute(e, b"val").unwrap());
+        self.set_val(get_attribute(e, "val").unwrap());
     }
 
     #[inline]

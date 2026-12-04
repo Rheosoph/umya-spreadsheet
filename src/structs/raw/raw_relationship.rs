@@ -87,10 +87,10 @@ impl RawRelationship {
         arv: &mut zip::read::ZipArchive<A>,
         base_path: &str,
     ) {
-        self.set_id(get_attribute(e, b"Id").unwrap());
-        self.set_type(get_attribute(e, b"Type").unwrap());
-        self.set_target(get_attribute(e, b"Target").unwrap());
-        if let Some(v) = get_attribute(e, b"TargetMode") {
+        self.set_id(get_attribute(e, "Id").unwrap());
+        self.set_type(get_attribute(e, "Type").unwrap());
+        self.set_target(get_attribute(e, "Target").unwrap());
+        if let Some(v) = get_attribute(e, "TargetMode") {
             self.set_target_mode(v);
         }
         if self.get_target_mode() != "External" {
